@@ -1,0 +1,20 @@
+Builder's checks of the second seat's return. live carrier: ed448
+A  the battery's exit status
+   one label flipped in memory; the sealed file untouched (seal still matches: True)
+   the battery printed: predictions sealed: 40; run: 40; as predicted: 39; surprises: 1
+   and: SURPRISE T6: predicted REFUSED, got HOLDS
+   exit status: 0   [the seat is right: a mismatch does not change the status]
+
+B  controls C1, C3, C4 with the outside authority on each carrier
+   authority ed25519    C1 reader asks all four: WITNESSED; C3 64 tampers of the carried copy: INVALID 64; C4 78 of 78 tampers of k1's journal fail its own check   [holds]
+   authority ed448      C1 reader asks all four: WITNESSED; C3 64 tampers of the carried copy: INVALID 64; C4 78 of 78 tampers of k1's journal fail its own check   [holds]
+
+C  a proposal the gate refuses
+   [2, 2, 0, 0]: ACCEPT (ok); proposals held in dwelling afterwards: 0
+   [3, 2, 0, 0]: REJECT (terrain); proposals held in dwelling afterwards: 1
+   [3, 3, 0, 0]: ACCEPT (ok); proposals held in dwelling afterwards: 1
+   [4, 4, 0, 0]: ACCEPT (ok); proposals held in dwelling afterwards: 1
+   [5, 5, 0, 0]: ACCEPT (ok); proposals held in dwelling afterwards: 1
+   what dwelling still holds after three more accepted steps: [{'kind': 'mutation', 'proposal': {'set': {'trait': 't', 'value': 3}}, 'sdkp': [3, 2, 0, 0]}]
+   dust per holder [4, 4, 4, 4], trails per holder [4, 4, 4, 4]: the refused proposal is nowhere in the topography
+   [the seat is right, and it lasts: the refused proposal is not shut off and not part of the terrain; it stays held]

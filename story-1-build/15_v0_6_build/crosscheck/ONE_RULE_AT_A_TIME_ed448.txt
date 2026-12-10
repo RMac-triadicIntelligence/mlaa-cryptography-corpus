@@ -1,0 +1,17 @@
+One v0.6 rule taken out at a time. live carrier: ed448
+unchanged module: 66 battery lines; 60 schedules: N1 0, N2 0, N3 0, N4 0, S1 0, S2 0, S3 0, S4 0
+  without 'deny-needs-grant' (a refusal is journaled only when the outside really granted the entry, here)
+       -> battery lines that came back different: D2, D3, D4, D5, D6, D7, D8, D9, D10, D11a, D11, D12, D12b, D13, D15, D16, F11, F12, F13, G1, G2, K1
+       -> schedule counts that moved: none
+  without 'rederive' (a holder keeps a pass only as what it works the pass out to be)
+       -> battery lines that came back different: D8, D9, D10, D11a, D11, D12, D12b, D13, D15, D16
+       -> schedule counts that moved: none
+  without 'slot' (a holder keeps a pass only at the slot the pass names)
+       -> battery lines that came back different: L1
+       -> schedule counts that moved: S3 0 -> 1
+  without 'shut-off' (a proposal whose refusal is jointly recorded leaves dwelling)
+       -> battery lines that came back different: A.a, A.b, B1, B6, C1, D6, D7, D8, D9, D10, D11a, D11, D12, D12b, D13, D15, E4, H1, L1
+       -> schedule counts that moved: N3 0 -> 115
+  without 'prefix-first' (the gate takes in what the holders jointly hold before it proposes)
+       -> battery lines that came back different: C2, C3, D15, D16, K1, K2
+       -> schedule counts that moved: none

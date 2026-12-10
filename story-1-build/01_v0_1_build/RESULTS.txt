@@ -1,0 +1,220 @@
+MLAA v0.1 battery -- Millennial Lineage Authorization System, Architecture Document v0.1
+carriers available to this verifier: ed25519, ed448, ml-dsa-65
+
+[S] Structure
+  PASS  S1       the walk is verifier-only: no private keys, no signing, no key generation in mlaa_walk.py
+  PASS  S2       the second verifier imports nothing from the reference
+  PASS  S3       every mutation target is one unique line of the walk  [10 targets]
+
+==============================================================================
+RUN with era-2 carrier = ml-dsa-65
+==============================================================================
+
+[A] Reference lineage  (era 1 = ed25519, era 2 = ml-dsa-65)
+  PASS  A1.pq    lineage A walks from genesis to tip  [walk -> True, ok]
+  PASS  A2.pq    lineage B walks, including into donor A at the transfer  [walk -> True, ok]
+  PASS  A3.pq    all four section-7 operations are in the record  [6 + 3 entries: forgiveness, mutation, succession, transfer_in, transfer_out]
+  PASS  A4.pq    A crosses a carrier boundary and both eras verify under their own key  [ed25519 ed25519 ed25519 ml-dsa-65 ml-dsa-65 ml-dsa-65]
+  PASS  A5.pq    every entry went through dwelling; dwelling is empty afterwards  [9 generational steps]
+
+[B] Live gate and dwelling medium
+  PASS  B1.pq    no token: the proposal dwells; nothing is written  [('DWELL', 'token-missing')]
+  PASS  B2.pq    valid token but no open window: refused  [('REJECT', 'window')]
+  PASS  B3.pq    the organism cannot open its own window  [opened=False, ('REJECT', 'window')]
+  PASS  B4.pq    token issued for a different proposal: refused  [('REJECT', 'token-unbound')]
+  PASS  B5.pq    token issued by the organism itself: refused  [('REJECT', 'token-not-external')]
+  PASS  B6.pq    a proposal that never dwelt cannot be submitted  [('REJECT', 'not-dwelt')]
+  PASS  B7.pq    pure counter, properly authorized: refused (authority cannot override terrain)  [('REJECT', 'terrain')]
+  PASS  B9.pq    the window carries no destination: it admits whichever held proposal is then authorized  [('ACCEPT', 'ok')]
+  PASS  B8.pq    a window is spent by one crossing: the same valid token is refused, then accepted under a new window  [('REJECT', 'window') then ('ACCEPT', 'ok')]
+  PASS  B10.pq   dwelling is a separate medium: held state is not in the record, and holds no path to it  [fields: _counter, _held]
+  PASS  B11.pq   the organism object holds its own key and nothing else  [fields: _private, carrier]
+
+[C] Negative controls (walk must refuse, for the stated reason, at the stated entry)
+  PASS  N1.pq    entry with no token  [expected token-missing@1; got token-missing@1]
+  PASS  N2.pq    token issued by the organism's own key  [expected token-not-external@1; got token-not-external@1]
+  PASS  N3.pq    a genuine token replayed at another position  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4.pq    proposal altered after authorization  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4b.pq   proposal altered and the token's binding rewritten to match  [expected token-signature@1; got token-signature@1]
+  PASS  N5.pq    token from an authority that is not this lineage's  [expected token-key@1; got token-key@1]
+  PASS  N6.pq    the retired era-1 key signing in era 2  [expected token-key@3; got token-key@3]
+  PASS  N7.pq    pure counter, signed by the true authority  [expected terrain@2; got terrain@2]
+  PASS  N8.pq    biography hash altered at the tip  [expected biography-hash@5; got biography-hash@5]
+  PASS  N9.pq    an entry erased from history  [expected token-unbound@1; got token-unbound@1]
+  PASS  N10.pq   two entries reordered  [expected token-unbound@0; got token-unbound@0]
+  PASS  N11.pq   succession that hands authority to the organism, signed by the true authority  [expected succession-not-external@2; got succession-not-external@2]
+  PASS  N12.pq   succession to a carrier this verifier cannot check  [expected succession-carrier@2; got succession-carrier@2]
+  PASS  N13.pq   lineage founded by the organism itself  [expected genesis-not-external; got genesis-not-external]
+  PASS  N14.pq   genesis authorization that does not verify  [expected genesis-authorization; got genesis-authorization]
+  PASS  N15.pq   genesis altered under a genuine authorization  [expected genesis-authorization; got genesis-authorization]
+  PASS  N16.pq   transfer-in with the donor lineage not available  [expected transfer-donor-missing@1; got transfer-donor-missing@1]
+  PASS  N17.pq   transfer-in pointing at a donor entry that is not a transfer to it  [expected transfer-cross-hash@1; got transfer-cross-hash@1]
+  PASS  N18.pq   transfer-in whose donor lineage does not verify  [expected transfer-donor-invalid@1; got transfer-donor-invalid@1]
+  PASS  N19.pq   terrain coordinates of the tip rewritten by the ledger-holder  [expected token-unbound@5; got token-unbound@5]
+  PASS  N20.pq   token's key name rewritten  [expected token-key@1; got token-key@1]
+  PASS  N21.pq   entry replayed into a twin lineage (same authority, same organism)  [expected token-unbound@0; got token-unbound@0]
+
+[D] Mutation lane (switch one check off in a copy of the walk; the attack must flip)
+  PASS  D1.pq    check [genesis-external] off -> 'lineage founded by the organism itself' is ACCEPTED  [canon: refused genesis-not-external; mutant: accepted]
+  PASS  D2.pq    check [genesis-signature] off -> 'genesis authorization that does not verify' is ACCEPTED  [canon: refused genesis-authorization; mutant: accepted]
+  PASS  D3.pq    check [4.2 binds] off -> 'replayed token at the tip' is ACCEPTED  [canon: refused token-unbound; mutant: accepted]
+  PASS  D4.pq    check [4.3 key-in-force] off -> 'token's key name rewritten at the tip' is ACCEPTED  [canon: refused token-key; mutant: accepted]
+  PASS  D5.pq    check [4.3 signature] off -> 'altered proposal + rewritten binding at the tip' is ACCEPTED  [canon: refused token-signature; mutant: accepted]
+  PASS  D6.pq    check [4.4 terrain] off -> 'pure counter, signed by the true authority' is ACCEPTED  [canon: refused terrain; mutant: accepted]
+  PASS  D7.pq    check [4.5 biography] off -> 'biography hash altered at the tip' is ACCEPTED  [canon: refused biography-hash; mutant: accepted]
+  PASS  D8.pq    check [7 succession] off -> 'succession that hands authority to the organism, signed by the true authority' is ACCEPTED  [canon: refused succession-not-external; mutant: accepted]
+  PASS  D9.pq    check [5 transfer] off -> 'transfer-in with the donor lineage not available' is ACCEPTED  [canon: refused transfer-donor-missing; mutant: accepted]
+  PASS  D10.pq   check [4.1 is_external] off alone -> self-rule attack still refused (by the succession check)  [succession-not-external@2]
+  PASS  D11.pq   check [7 succession] off alone -> self-rule attack still refused (by line 4.1)  [token-not-external@3]
+  PASS  D12.pq   both off -> organism becomes its own authority and the walk ACCEPTS  [accepted]
+  PASS  D13.pq   check [4.1 is_external] off alone -> self-issued token still refused (by line 4.3)  [token-key@1]
+  >> TARGET T-4.1.pq: NOTE -- section 4 line 1 never refuses anything that line 4.3, the genesis check or the succession check would not also refuse. Externality carries its own weight only where a key is INTRODUCED: at genesis and at succession.
+
+[E] Probes of section 8 after a modelled break of the era-1 carrier (canon walk, as written)
+  PASS  E1.pq    REPRODUCED: a forked history from the same genesis passes the walk  [valid(genuine A) = True; valid(fork) = True; same genesis, different tip]
+  PASS  E2.pq    REPRODUCED: 2 counterfeit generations accepted under the UNBROKEN carrier (ml-dsa-65)  [the forged succession carries the break forward]
+  PASS  E3.pq    REPRODUCED: every forged entry passes the terrain rule with two counters in lockstep  [sdkp = [n, n, 0, 0] at every generation]
+  PASS  E4.pq    REPRODUCED: every prefix of a valid lineage is a valid lineage  [7 of 7 prefixes accepted -- an old snapshot is indistinguishable from the present]
+  >> TARGET T-8a.pq: WOUNDED -- section 8: 'Breaking the signature scheme used in one era compromises only the generations that relied on that scheme.' As written it does not hold: authority to name the next carrier flows through the broken era, so the fork inherits everything after it.
+  >> TARGET T-8b.pq: WOUNDED -- section 8's second barrier ('a counterfeit biography that satisfies the multi-coordinate terrain rule at every generation') costs the forger nothing while the lineage reports its own coordinates.
+  >> TARGET T-4.pq: OPEN -- valid() answers 'is this A well-formed lineage?'. It cannot answer 'is this THE lineage?' or 'is this the latest state?' from its three inputs.
+
+[F] Candidate repairs -- NOT CANON, proposals only
+  Candidate A: the outside witness (invariant 6 applied to the lineage as a whole)
+  PASS  FA0.pq   B's ledger holds a cross-hash of A taken after A's succession  [1 checkpoint, from the transfer]
+  PASS  FA1.pq   genuine A, with B's checkpoint: VALID  [('VALID', 'ok')]
+  PASS  FA2.pq   the fork that passed E1: now INVALID  [('INVALID', 'off-witness')]
+  PASS  FA3.pq   old snapshot from before the witnessed point: INVALID (rollback caught)  [('INVALID', 'off-witness')]
+  PASS  FA4.pq   LIMIT: witness older than the succession -> genuine and fork are BOTH held UNRESOLVED  [genuine UNRESOLVED, fork UNRESOLVED]
+  Candidate B: the heir committed in advance
+  PASS  FB1.pq   genuine A (built with heir commitments): accepted  [(True, 'ok', None)]
+  PASS  FB2.pq   fork that names the adversary's key as heir: refused by the walk alone, no witness needed  [canon walk accepts; with heir check: heir-mismatch@1]
+  PASS  FB3.pq   LIMIT: a forged era-1 history that names the TRUE heir is still accepted  [(True, 'ok', None)]
+  PASS  FB4.pq   ...but it cannot take one step into the next era: the true heir's key is not the adversary's  [token-key@2]
+  PASS  FAB.pq   A and B together: the confined fork is INVALID  [('INVALID', 'off-witness')]
+  >> TARGET T-8a'.pq: CANDIDATE -- with the heir committed in advance, section 8's sentence becomes true of the walk alone: a broken carrier can rewrite its own era and nothing after it.
+  >> TARGET T-4'.pq: CANDIDATE -- with an outside witness, 'THE lineage' becomes answerable -- but only as far forward as the freshest witness, and an unwitnessed succession stays UNRESOLVED.
+
+[G] Second verifier (no shared code) re-verifies every lineage above
+  PASS  G1.pq    both verifiers agree on verdict and on the refusing entry  [26/26 lineages]
+
+[H] Single-leaf tamper sweep (change any ONE value anywhere; nothing may be accepted)
+  PASS  H-A.pq   lineage A: every single-value tamper is refused by both verifiers  [84/84 reference, 84/84 second]
+  PASS  H-B.pq   lineage B: every single-value tamper is refused by both verifiers  [48/48 reference, 48/48 second]
+
+==============================================================================
+RUN with era-2 carrier = ed448
+==============================================================================
+
+[A] Reference lineage  (era 1 = ed25519, era 2 = ed448)
+  PASS  A1.ed    lineage A walks from genesis to tip  [walk -> True, ok]
+  PASS  A2.ed    lineage B walks, including into donor A at the transfer  [walk -> True, ok]
+  PASS  A3.ed    all four section-7 operations are in the record  [6 + 3 entries: forgiveness, mutation, succession, transfer_in, transfer_out]
+  PASS  A4.ed    A crosses a carrier boundary and both eras verify under their own key  [ed25519 ed25519 ed25519 ed448 ed448 ed448]
+  PASS  A5.ed    every entry went through dwelling; dwelling is empty afterwards  [9 generational steps]
+
+[B] Live gate and dwelling medium
+  PASS  B1.ed    no token: the proposal dwells; nothing is written  [('DWELL', 'token-missing')]
+  PASS  B2.ed    valid token but no open window: refused  [('REJECT', 'window')]
+  PASS  B3.ed    the organism cannot open its own window  [opened=False, ('REJECT', 'window')]
+  PASS  B4.ed    token issued for a different proposal: refused  [('REJECT', 'token-unbound')]
+  PASS  B5.ed    token issued by the organism itself: refused  [('REJECT', 'token-not-external')]
+  PASS  B6.ed    a proposal that never dwelt cannot be submitted  [('REJECT', 'not-dwelt')]
+  PASS  B7.ed    pure counter, properly authorized: refused (authority cannot override terrain)  [('REJECT', 'terrain')]
+  PASS  B9.ed    the window carries no destination: it admits whichever held proposal is then authorized  [('ACCEPT', 'ok')]
+  PASS  B8.ed    a window is spent by one crossing: the same valid token is refused, then accepted under a new window  [('REJECT', 'window') then ('ACCEPT', 'ok')]
+  PASS  B10.ed   dwelling is a separate medium: held state is not in the record, and holds no path to it  [fields: _counter, _held]
+  PASS  B11.ed   the organism object holds its own key and nothing else  [fields: _private, carrier]
+
+[C] Negative controls (walk must refuse, for the stated reason, at the stated entry)
+  PASS  N1.ed    entry with no token  [expected token-missing@1; got token-missing@1]
+  PASS  N2.ed    token issued by the organism's own key  [expected token-not-external@1; got token-not-external@1]
+  PASS  N3.ed    a genuine token replayed at another position  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4.ed    proposal altered after authorization  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4b.ed   proposal altered and the token's binding rewritten to match  [expected token-signature@1; got token-signature@1]
+  PASS  N5.ed    token from an authority that is not this lineage's  [expected token-key@1; got token-key@1]
+  PASS  N6.ed    the retired era-1 key signing in era 2  [expected token-key@3; got token-key@3]
+  PASS  N7.ed    pure counter, signed by the true authority  [expected terrain@2; got terrain@2]
+  PASS  N8.ed    biography hash altered at the tip  [expected biography-hash@5; got biography-hash@5]
+  PASS  N9.ed    an entry erased from history  [expected token-unbound@1; got token-unbound@1]
+  PASS  N10.ed   two entries reordered  [expected token-unbound@0; got token-unbound@0]
+  PASS  N11.ed   succession that hands authority to the organism, signed by the true authority  [expected succession-not-external@2; got succession-not-external@2]
+  PASS  N12.ed   succession to a carrier this verifier cannot check  [expected succession-carrier@2; got succession-carrier@2]
+  PASS  N13.ed   lineage founded by the organism itself  [expected genesis-not-external; got genesis-not-external]
+  PASS  N14.ed   genesis authorization that does not verify  [expected genesis-authorization; got genesis-authorization]
+  PASS  N15.ed   genesis altered under a genuine authorization  [expected genesis-authorization; got genesis-authorization]
+  PASS  N16.ed   transfer-in with the donor lineage not available  [expected transfer-donor-missing@1; got transfer-donor-missing@1]
+  PASS  N17.ed   transfer-in pointing at a donor entry that is not a transfer to it  [expected transfer-cross-hash@1; got transfer-cross-hash@1]
+  PASS  N18.ed   transfer-in whose donor lineage does not verify  [expected transfer-donor-invalid@1; got transfer-donor-invalid@1]
+  PASS  N19.ed   terrain coordinates of the tip rewritten by the ledger-holder  [expected token-unbound@5; got token-unbound@5]
+  PASS  N20.ed   token's key name rewritten  [expected token-key@1; got token-key@1]
+  PASS  N21.ed   entry replayed into a twin lineage (same authority, same organism)  [expected token-unbound@0; got token-unbound@0]
+
+[D] Mutation lane (switch one check off in a copy of the walk; the attack must flip)
+  PASS  D1.ed    check [genesis-external] off -> 'lineage founded by the organism itself' is ACCEPTED  [canon: refused genesis-not-external; mutant: accepted]
+  PASS  D2.ed    check [genesis-signature] off -> 'genesis authorization that does not verify' is ACCEPTED  [canon: refused genesis-authorization; mutant: accepted]
+  PASS  D3.ed    check [4.2 binds] off -> 'replayed token at the tip' is ACCEPTED  [canon: refused token-unbound; mutant: accepted]
+  PASS  D4.ed    check [4.3 key-in-force] off -> 'token's key name rewritten at the tip' is ACCEPTED  [canon: refused token-key; mutant: accepted]
+  PASS  D5.ed    check [4.3 signature] off -> 'altered proposal + rewritten binding at the tip' is ACCEPTED  [canon: refused token-signature; mutant: accepted]
+  PASS  D6.ed    check [4.4 terrain] off -> 'pure counter, signed by the true authority' is ACCEPTED  [canon: refused terrain; mutant: accepted]
+  PASS  D7.ed    check [4.5 biography] off -> 'biography hash altered at the tip' is ACCEPTED  [canon: refused biography-hash; mutant: accepted]
+  PASS  D8.ed    check [7 succession] off -> 'succession that hands authority to the organism, signed by the true authority' is ACCEPTED  [canon: refused succession-not-external; mutant: accepted]
+  PASS  D9.ed    check [5 transfer] off -> 'transfer-in with the donor lineage not available' is ACCEPTED  [canon: refused transfer-donor-missing; mutant: accepted]
+  PASS  D10.ed   check [4.1 is_external] off alone -> self-rule attack still refused (by the succession check)  [succession-not-external@2]
+  PASS  D11.ed   check [7 succession] off alone -> self-rule attack still refused (by line 4.1)  [token-not-external@3]
+  PASS  D12.ed   both off -> organism becomes its own authority and the walk ACCEPTS  [accepted]
+  PASS  D13.ed   check [4.1 is_external] off alone -> self-issued token still refused (by line 4.3)  [token-key@1]
+  >> TARGET T-4.1.ed: NOTE -- section 4 line 1 never refuses anything that line 4.3, the genesis check or the succession check would not also refuse. Externality carries its own weight only where a key is INTRODUCED: at genesis and at succession.
+
+[E] Probes of section 8 after a modelled break of the era-1 carrier (canon walk, as written)
+  PASS  E1.ed    REPRODUCED: a forked history from the same genesis passes the walk  [valid(genuine A) = True; valid(fork) = True; same genesis, different tip]
+  PASS  E2.ed    REPRODUCED: 2 counterfeit generations accepted under the UNBROKEN carrier (ed448)  [the forged succession carries the break forward]
+  PASS  E3.ed    REPRODUCED: every forged entry passes the terrain rule with two counters in lockstep  [sdkp = [n, n, 0, 0] at every generation]
+  PASS  E4.ed    REPRODUCED: every prefix of a valid lineage is a valid lineage  [7 of 7 prefixes accepted -- an old snapshot is indistinguishable from the present]
+  >> TARGET T-8a.ed: WOUNDED -- section 8: 'Breaking the signature scheme used in one era compromises only the generations that relied on that scheme.' As written it does not hold: authority to name the next carrier flows through the broken era, so the fork inherits everything after it.
+  >> TARGET T-8b.ed: WOUNDED -- section 8's second barrier ('a counterfeit biography that satisfies the multi-coordinate terrain rule at every generation') costs the forger nothing while the lineage reports its own coordinates.
+  >> TARGET T-4.ed: OPEN -- valid() answers 'is this A well-formed lineage?'. It cannot answer 'is this THE lineage?' or 'is this the latest state?' from its three inputs.
+
+[F] Candidate repairs -- NOT CANON, proposals only
+  Candidate A: the outside witness (invariant 6 applied to the lineage as a whole)
+  PASS  FA0.ed   B's ledger holds a cross-hash of A taken after A's succession  [1 checkpoint, from the transfer]
+  PASS  FA1.ed   genuine A, with B's checkpoint: VALID  [('VALID', 'ok')]
+  PASS  FA2.ed   the fork that passed E1: now INVALID  [('INVALID', 'off-witness')]
+  PASS  FA3.ed   old snapshot from before the witnessed point: INVALID (rollback caught)  [('INVALID', 'off-witness')]
+  PASS  FA4.ed   LIMIT: witness older than the succession -> genuine and fork are BOTH held UNRESOLVED  [genuine UNRESOLVED, fork UNRESOLVED]
+  Candidate B: the heir committed in advance
+  PASS  FB1.ed   genuine A (built with heir commitments): accepted  [(True, 'ok', None)]
+  PASS  FB2.ed   fork that names the adversary's key as heir: refused by the walk alone, no witness needed  [canon walk accepts; with heir check: heir-mismatch@1]
+  PASS  FB3.ed   LIMIT: a forged era-1 history that names the TRUE heir is still accepted  [(True, 'ok', None)]
+  PASS  FB4.ed   ...but it cannot take one step into the next era: the true heir's key is not the adversary's  [token-key@2]
+  PASS  FAB.ed   A and B together: the confined fork is INVALID  [('INVALID', 'off-witness')]
+  >> TARGET T-8a'.ed: CANDIDATE -- with the heir committed in advance, section 8's sentence becomes true of the walk alone: a broken carrier can rewrite its own era and nothing after it.
+  >> TARGET T-4'.ed: CANDIDATE -- with an outside witness, 'THE lineage' becomes answerable -- but only as far forward as the freshest witness, and an unwitnessed succession stays UNRESOLVED.
+
+[G] Second verifier (no shared code) re-verifies every lineage above
+  PASS  G1.ed    both verifiers agree on verdict and on the refusing entry  [26/26 lineages]
+
+[H] Single-leaf tamper sweep (change any ONE value anywhere; nothing may be accepted)
+  PASS  H-A.ed   lineage A: every single-value tamper is refused by both verifiers  [84/84 reference, 84/84 second]
+  PASS  H-B.ed   lineage B: every single-value tamper is refused by both verifiers  [48/48 reference, 48/48 second]
+
+==============================================================================
+
+[V] Shipped blind vectors against the private answer key
+  PASS  V1       reference walk reproduces the answer key on the shipped vectors  [18/18; key holds 4 valid, 14 invalid]
+  PASS  V2       second verifier reproduces the answer key on the shipped vectors  [18/18]
+  PASS  V3       the blind vector file carries no verdicts
+
+==============================================================================
+SUMMARY
+==============================================================================
+HARNESS: 142/142 checks behaved as predicted
+TARGET (what the run says about the document's claims):
+  NOTE      T-4.1  section 4 line 1 never refuses anything that line 4.3, the genesis check or the succession check would not also refuse. Externality carries its own weight only where a key is INTRODUCED: at genesis and at succession.
+  WOUNDED   T-8a   section 8: 'Breaking the signature scheme used in one era compromises only the generations that relied on that scheme.' As written it does not hold: authority to name the next carrier flows through the broken era, so the fork inherits everything after it.
+  WOUNDED   T-8b   section 8's second barrier ('a counterfeit biography that satisfies the multi-coordinate terrain rule at every generation') costs the forger nothing while the lineage reports its own coordinates.
+  OPEN      T-4    valid() answers 'is this A well-formed lineage?'. It cannot answer 'is this THE lineage?' or 'is this the latest state?' from its three inputs.
+  CANDIDATE T-8a'  with the heir committed in advance, section 8's sentence becomes true of the walk alone: a broken carrier can rewrite its own era and nothing after it.
+  CANDIDATE T-4'   with an outside witness, 'THE lineage' becomes answerable -- but only as far forward as the freshest witness, and an unwitnessed succession stays UNRESOLVED.
+
+Not exercised: any real break of any carrier (modelled by handing over a key); hardware or ceremonial custody; any terrain model; hash-function succession; time.

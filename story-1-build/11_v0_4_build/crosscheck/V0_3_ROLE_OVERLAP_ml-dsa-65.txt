@@ -1,0 +1,4 @@
+Frozen v0.3, one key as authority and as a Keeper. live carrier: ml-dsa-65
+  the lineage's authority key is Keeper k1's own key: True
+  that key authorizes an entry, and k1 is one of the four that witness it; v0.3 walk: walks
+  v0.2's rule that no key holds two seats does not see through a seat that names a Keeper.

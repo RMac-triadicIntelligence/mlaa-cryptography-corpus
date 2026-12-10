@@ -1,0 +1,16 @@
+Random schedules against the v0.6 rules, refusals mixed in. live carrier: ml-dsa-65
+300 schedules of 30 steps. proposals: 3793; ACCEPT: 1775; REJECT that shut the proposal off: 603; REJECT turned away: 65; HOLD: 1350
+holders sent away: 1323; holders put back to an older state: 647; records taken from a peer: 3349; passes reserved at one or two holders and never recorded after: 3
+in the stories at the end: crossings 1976, refusals 656
+why the gate said HOLD: a pass is pending for this slot: 1072, fewer than three hold it: 257, no holder could be reached: 12, the holders reached are not at the gate's tip: 9
+why the gate turned a proposal away: token-unbound: 65
+proposals still in dwelling at the end: 1161, by the last thing the gate told them: HOLD a pass is pending for this slot: 1072, HOLD fewer than three hold it: 3, HOLD no holder could be reached: 12, HOLD the holders reached are not at the gate's tip: 9, REJECT token-unbound: 65
+readings: BEHIND 2, HOLD 530, WELL-FORMED 34, WITNESSED 782
+  S1     0  ACCEPT handed back while fewer than three holders held the record
+  S2     0  a step after which some holder was in QUARANTINE
+  S3     0  a schedule that did not end with all four holding exactly the gate's copy
+  S4     0  a reading of QUARANTINE, or of WITNESSED without three reachable holders holding the copy
+  N1     0  a REJECT that shut a proposal off while fewer than three holders held the refusal
+  N2     0  a step after which the gate's own copy did not walk
+  N3     0  a proposal still in dwelling at the end whose pass is in the story
+  N4     0  a holder whose crossings or refusals differ from the gate's copy at the end

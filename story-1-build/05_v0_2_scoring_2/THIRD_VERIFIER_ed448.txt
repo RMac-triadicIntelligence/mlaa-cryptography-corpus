@@ -1,0 +1,139 @@
+Third verifier: the blind seat's verifier beside the builder's walk. era-2 carrier: ed448
+blind verifier source sha256: 629798f1682646b67304f5f3397600d99c6007426cb0858ac33c228cb99030eb
+
+[1] Single-value tamper sweep: change ONE value anywhere in a genuine lineage
+  lineage A: 175 tampers; builder refused 175; blind verifier refused 175; same verdict AND same refusing entry on 175
+  lineage B: 89 tampers; builder refused 89; blind verifier refused 89; same verdict AND same refusing entry on 89
+  genuine A, untouched
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  genuine B, untouched
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+
+[2] Probes of the blind seat's ANALYSIS.md, built with real keys
+ P1  'No double-transfer prevention': the SAME recipient claims the same delivery a second time
+      live gate and four witnesses: ACCEPT (ok)
+  B, with a second transfer_in of the same donor entry
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+ P2  '...claimed by more than one recipient': a THIRD lineage claims the delivery addressed to B
+  C claims A's delivery to B (C's own authority and witnesses sign)
+      builder's walk : INVALID at 0   [transfer-cross-hash]
+      blind verifier : INVALID at 0   [donor transfer_out to is not this lineage]
+      AGREE
+ P3  an exchange in both directions: B now delivers to A, and A takes it in
+      live gate and four witnesses: ACCEPT (ok)
+  A, after taking in from B what B had earlier taken from A
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+ P4  'Proposal shapes are not pinned down': an extra key in a proposal, honestly signed
+      live gate and four witnesses: ACCEPT (ok)
+  A, with a mutation whose proposal carries an unlisted key
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+ P5  spelling: one commit receipt's signature re-spelled in UPPER-CASE hex (same bytes)
+  A, entry 0, receipt 0 signature upper-cased (changed: True)
+      builder's walk : INVALID at 0   [malformed]
+      blind verifier : INVALID at 0   [commit receipts do not hold over the checkpoint commit message]
+      AGREE
+ P6  spelling: the genesis authorization signature re-spelled in UPPER-CASE hex (same bytes)
+  A, genesis authorization signature upper-cased
+      builder's walk : INVALID at genesis   [malformed]
+      blind verifier : INVALID at genesis   [genesis_authorization sig length is wrong]
+      AGREE
+ P7  'Succession does not revoke the old authority': the old authority is named heir again and returns
+  founder hands over, is named heir by its successor, and is handed back
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+ P8  'Silence does not bind the proposal': the same three silence receipts used for two different heirs
+  succession of the first heir, on the SAME silence receipts
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  succession of the second heir, on the SAME silence receipts
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+ P9  'Frozen plus revoked can deadlock': frozen, authority revoked, no heir named
+  the revoked authority tries to unfreeze (all four witnesses sign)
+      builder's walk : INVALID at 2   [authority-vacant]
+      blind verifier : INVALID at 2   [there is no authority in force for an authority token]
+      AGREE
+  an unnamed key takes up by silence (all four witnesses sign)
+      builder's walk : INVALID at 2   [succession-undesignated]
+      blind verifier : INVALID at 2   [succession new_principal is not among the successors in force]
+      AGREE
+ P10 'Emergency tokens carry no authentication': the authority freezes ITSELF on its own signature
+  a freeze signed by the authority in force (all four witnesses sign)
+      builder's walk : INVALID at 0   [token-type]
+      blind verifier : INVALID at 0   [revoke and freeze take an emergency token]
+      AGREE
+
+[3] The forged-migration forks of Scoring 1, shown to the blind verifier (dead carrier retired)
+  4+0 seats, authority on the dead carrier, migrated in time: FORGERY
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  4+0 seats, authority on the dead carrier, migrated in time: genuine lineage
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  3+1 seats, authority on the dead carrier, migrated in time: FORGERY
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  3+1 seats, authority on the dead carrier, migrated in time: genuine lineage
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  2+2 seats, authority on the dead carrier, migrated in time: FORGERY
+      builder's walk : INVALID at 0   [commit-proof]
+      blind verifier : INVALID at 0   [commit receipts do not hold over the checkpoint commit message]
+      AGREE
+  2+2 seats, authority on the dead carrier, migrated in time: genuine lineage
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  4+0 seats, authority safe, heir on the dead carrier: FORGERY
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  4+0 seats, authority safe, heir on the dead carrier: genuine lineage
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+  4+0 seats, authority safe, heir safe: FORGERY
+      builder's walk : INVALID at 0   [token-type]
+      blind verifier : INVALID at 0   [this kind takes an authority token]
+      AGREE
+  4+0 seats, authority safe, heir safe: genuine lineage
+      builder's walk : VALID
+      blind verifier : VALID
+      AGREE
+
+SUMMARY
+  tamper sweep: nothing tampered was accepted by either verifier: True
+  P1   builder VALID    blind VALID    agree
+  P2   builder INVALID  blind INVALID  agree
+  P3   builder VALID    blind VALID    agree
+  P4   builder VALID    blind VALID    agree
+  P5   builder INVALID  blind INVALID  agree
+  P6   builder INVALID  blind INVALID  agree
+  P7   builder VALID    blind VALID    agree
+  P8a  builder VALID    blind VALID    agree
+  P8b  builder VALID    blind VALID    agree
+  P9a  builder INVALID  blind INVALID  agree
+  P9b  builder INVALID  blind INVALID  agree
+  P10  builder INVALID  blind INVALID  agree
+  forgery, 4+0 seats, authority on the dead carrier, migrated in time: builder ACCEPTS, blind ACCEPTS
+  forgery, 3+1 seats, authority on the dead carrier, migrated in time: builder ACCEPTS, blind ACCEPTS
+  forgery, 2+2 seats, authority on the dead carrier, migrated in time: builder refuses, blind refuses
+  forgery, 4+0 seats, authority safe, heir on the dead carrier: builder ACCEPTS, blind ACCEPTS
+  forgery, 4+0 seats, authority safe, heir safe: builder refuses, blind refuses

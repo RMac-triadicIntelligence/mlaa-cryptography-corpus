@@ -1,0 +1,31 @@
+Where a refusal is recorded in v0.5. live carrier: ml-dsa-65
+  the gate                   a step the constitution refuses (terrain)
+                             -> REJECT; dust at the four holders before [2, 2, 2, 2], after [2, 2, 2, 2]; what changed in the gate's own state: ['_window_tip']   [as the builder read the code]
+  the gate                   a change of holders with no grant (token-missing)
+                             -> REJECT; dust before [2, 2, 2, 2], after [2, 2, 2, 2]; what changed in the gate's own state: nothing   [as the builder read the code]
+  four holders               a second entry for a slot already used, validly granted
+                             -> the pass is REFUSED; dust before [2, 2, 2, 2], after [3, 3, 3, 3]; the new row at k1: {'sdkp': [2, 1, 2, 0], 'crossed': False, 'reason': 'token-unbound'}   [as the builder read the code]
+  four holders               the same refused entry offered a second time
+                             -> the pass is REFUSED; dust before [3, 3, 3, 3], after [4, 4, 4, 4] (one more row each: a row has no identity, so the same refusal counts twice); the first pass object is still held by the ledger: False   [as the builder read the code]
+  a holder that looked       an entry with no coordinates it can place
+                             -> answers malformed; its dust before 4, after 4   [as the builder read the code]
+  a holder that has stopped  asked to record (mode set by this probe)
+                             -> answers mode:QUARANTINE; its dust before 4, after 4   [as the builder read the code]
+  a holder that is away      asked to record
+                             -> answers down; its dust before 4, after 4   [as the builder read the code]
+  no one                     k1 is put back to before the refusals, then repaired from its peers
+                             -> the next step was ACCEPT; k1 after repair: mode SERVING, trails 3 (k2 has 3), own link check True; refused rows at k1 before 2, after 0; at k2 still 2   [as the builder read the code]
+  no one                     k2's dust is edited and a refused row is deleted
+                             -> k2's own link check before True, after True; k2's answer to a reader mentions dust: False; a reader then reads WITNESSED; refused rows now k1 0, k2 1, k3 2, k4 2   [as the builder read the code]
+  the reader                 a copy the walk refuses (token-unbound@0)
+                             -> INVALID; records in the reader's own journal before 1, after 1   [as the builder read the code]
+  the reader                 a copy whose trail the holders do not hold
+                             -> QUARANTINE; records in the reader's journal before 1, after 2; the new one says QUARANTINE, conflicts 4   [as the builder read the code]
+
+In short:
+  1. A refusal at the gate leaves nothing anywhere.
+  2. A refusal by a holder that looked leaves one row in that holder's own list. The row is outside the hash chain, outside the holder's link check,
+     never told to a reader, never compared between holders, and has no identity (the same refusal offered twice is two rows).
+  3. That row does not survive the one thing the gate design tolerates: a holder put back and repaired gets its trails back and loses its refused rows.
+  4. A holder that cannot place the entry, has stopped, or is away leaves nothing.
+  5. A copy the reader's walk refuses leaves nothing in the reader's journal. Every other reading is kept.

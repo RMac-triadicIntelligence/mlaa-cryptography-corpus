@@ -1,0 +1,35 @@
+{
+  "round": "MLAA v0.1 blind verification return",
+  "session_date": "2026-12-09",
+  "source": "Source taken unchanged from the verifier packet delivered before the blind vectors arrived.",
+  "prior_packet_sha256": "dc955af28955aeea4e96c9391db861cd75d4fe3d6d675a370dd353d149eba7d4",
+  "prior_reference_source_exposure": true,
+  "claude_reference_module_used_for_verdicts": false,
+  "expected_verdicts_consulted": false,
+  "agreement_with_organizer": null,
+  "python": "3.12.16",
+  "cryptography": "50.0.0",
+  "command": [
+    "python",
+    "-IB",
+    "mlaa_wire_verify.py",
+    "mlaa_blind_vectors.json"
+  ],
+  "received_spec_matches_precommit_bytes": true,
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "case_count": 18,
+  "verdict_counts": {
+    "VALID": 4,
+    "INVALID": 14
+  },
+  "refusal_index_convention": "First refused entry in the submitted lineage, zero-based. INVALID with null index means refusal at genesis in this batch.",
+  "sha256": {
+    "mlaa_wire_verify.py": "02422a1b9156b404d9be024be47ca366313b80d22c965be4ec31ea4c20075cc4",
+    "MLAA_v0_1_Wire_Spec.md": "67e6c8a8bfe920087a50e077d1050672970d181f9d47064c08eb244996ff3c1d",
+    "mlaa_blind_vectors.json": "abe22192a85a42c659206a0fa98e5988c2f40cfc5e758f20aac2c6058515fe02",
+    "raw_output.jsonl": "72ab60771b39e6bdf40e8e36e554d46885945f2a712cf68037c58e5620349b2e",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verdicts.csv": "fae6980f2df47c8d075b87b13cd84eeae0c9a6956a7e1d811dc02005fac018fa"
+  }
+}

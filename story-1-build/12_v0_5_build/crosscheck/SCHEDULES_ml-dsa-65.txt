@@ -1,0 +1,7 @@
+Random schedules against the v0.5 gate rules. live carrier: ml-dsa-65
+300 schedules of 30 steps. handed back: 2520; HOLD: 1326; refused: 100; holders sent away: 1220; holders put back to an older state: 631; trails taken from a peer: 3610; reservations lost with their only copies: 0
+readings: BEHIND 1, HOLD 445, WELL-FORMED 15, WITNESSED 769
+  S1     0  an entry handed back while fewer than three holders held it
+  S2     0  a step after which some holder was in QUARANTINE
+  S3     0  a schedule that did not end with all four holding exactly the gate's copy
+  S4     0  a reading of QUARANTINE, or of WITNESSED without three reachable holders holding the copy

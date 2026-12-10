@@ -1,0 +1,73 @@
+The Story Stays the Same: SDKP, Terrain, and the Changing Reader
+Team design brief — Rusty McMurray's program, 4 October 2026
+Status: proposed architecture and next experiment; not an implemented or validated mechanism.
+
+The premise
+
+A parable preserves an encounter. It does not supply the next organism's answer. What changes is the relationship between the recorded encounter and the reader's present terrain.
+
+Rusty's correction is “Topography. Plus terrain. Think SDKP.” A reader's walk cannot be represented adequately by the number of evidence samples accumulated at one gate. Different biographies can arrive at related configurations, and similar sample counts can conceal very different configurations.
+
+The story stays fixed. The reader's accumulated experience changes what relationships in that story become recognizable. We must represent that relationship before choosing where in the forgiveness loop it acts.
+
+What the existing results establish
+
+Constitutional Commons v0.3 and v0.3.1 demonstrate that answer-free history can retain substantial inherited-ground benefit while avoiding the large local error increase produced by answer-bearing mistaken first stories in this simulator. They do not establish natural-language parable understanding, universal harmlessness, or emergence.
+
+The v0.3.1 deepening and resonance formulas failed their preregistered restoration predictions. Both replaced the full reading-weight curve and reduced encounters. The test varied meaning as a function of sample count; it did not implement biography-dependent recognition in SDKP terrain. Keep that failed result intact. The design below is a new hypothesis, not a reinterpretation of the old verdict.
+
+Three things the implementation must distinguish
+
+1. SDKP locates the encounter. Size, Density, Kinetics, and Position form its coordinates. Define each operationally for the chosen environment, from observable conditions available at the time. Do not use hidden truth or future outcomes to construct the learner-facing coordinates. SDKP is the coordinate frame; the definitions and normalization are part of the experimental design, not universal constants.
+
+2. Terrain is the organism's accumulated structure over that space. Repeated encounters, their relationships, and permitted learning can alter local density, connections, and boundaries. It is not an additive memory force and not merely a count of stored stories. Preserve relationships between events and contexts; do not assume one Euclidean distance or a single progress axis is sufficient.
+
+3. The parable is an immutable historical witness to one encounter: the terrain configuration then, what the organism faced, what it did, and what followed. It is a record of the terrain at that decision, not the entire terrain and not a rule that redraws a later reader's terrain by decree.
+
+The record and its access boundary
+
+Preserve a versioned encounter record with provenance, SDKP coordinates and their schema, relevant context, a reproducible local terrain snapshot or reference, the decision trace, observed consequences and their provenance, and an append-only link to subsequent correction or restoration. Preserve errors as well as successful crossings. Later correction adds another witnessed event; it does not rewrite the first one.
+
+The full historical record and the learner-facing parable need separate schemas. A consequence may contain an answer or other information that the reader was supposed to establish independently. Archiving it does not authorize feeding it into a conclusion. Define the projection explicitly: expose conditions and process relationships; withhold answer-bearing or destination-bearing fields in the primary test. A hash or provenance reference may anchor the archived consequence without revealing its content to the learner. Audit encoded fields and derived features for indirect answer leakage too.
+
+A record of past authority is not current authority. The story cannot grant permission, nominate an approved destination, reduce the evidence requirement, or substitute for the conductor's external authorization arrangements.
+
+What changes when the reader changes
+
+Interpretation is a proposed function of the fixed parable, the reader's current SDKP position and context, and the reader's accumulated terrain. Do not collapse these inputs into age, generation, sample count, or teller-reader lineage alone.
+
+Its first output should be a recognition trace: which observable features correspond, which conflict, which relevant features are absent, and which question the relationship makes worth investigating. A trace must identify the historical and current features supporting each correspondence. Preserve the resulting interpretation as a new reader event, linked to the unchanged story.
+
+For the first implementation, recognition may select among a fixed set of permitted evidence-seeking actions under the existing budget. It can make a question worth asking or an encounter worth revisiting. It cannot populate a belief with the teller's answer or trigger restoration. This gives recognition a measurable consequence without declaring it to be reception or adding an unbounded approach subsidy.
+
+A concrete encounter
+
+Imagine a story about a learner that made a commitment after thin evidence, encountered conflicting observations, dwelled, acknowledged the error, and later restored under external approval. Preserve that sequence without telling a new reader which answer to choose at its own gate.
+
+Early in its biography, the reader might recognize only “evidence conflicted.” After encounters in which apparently abundant observations came from one repeated source, it might recognize the distinction between evidence density and independent support in the same historical trace. That could change which permitted evidence source it investigates next. This is a design illustration, not a result from the Commons battery. It requires suitable observables and an action set in the next environment.
+
+The story did not acquire a new answer. The reader acquired structure with which to recognize another relationship in it.
+
+The next experiment
+
+Begin with an isolated recognition test before another large community sweep. Give matched reader histories the exact same immutable parable and current encounter. Match their age, number of observations, and exposure budget while varying the relational organization of their histories. Use a reader with an irrelevant matched history as a control. If counts alone explain the interpretation, this proposed mechanism has not been demonstrated.
+
+Then test whether the recognition trace changes permitted evidence selection and improves the preregistered task outcome. In the primary comparison, yoke exposure opportunities and costs so increased help is not merely more encounters. Maintain separate controls for count-only inheritance, frozen reader terrain, shuffled event-context relationships with counts preserved, and geometrically irrelevant parables. Define precisely what each shuffle preserves and what it breaks.
+
+Include genuine mistaken histories and misleading surface similarity. The mechanism must be able to decline relevance or identify a mismatch. A truthful story is not necessarily relevant; a relevant story is not permission to accept its answer. Freeze those histories across modes, and distinguish historical correctness from contextual relevance in observer-only scoring.
+
+Measure the recognition trace, evidence-action selection, actual error correction, false correction, unresolved errors, resource use, and any constitutional refusal. Specify whether residual errors are final-generation counts or sums across generations. Assess harmful transfer as well as beneficial transfer. Define effect sizes and equivalence margins before outcomes are inspected. Shared random draws help comparison but do not by themselves establish causal identification.
+
+Only after the isolated test should a separate closed-loop experiment allow recognitions and their consequences to accumulate in terrain across biographies. That later experiment asks about community effects, not the same mechanism question. If reception is selected as a later site of action, demonstrate a reception-limited cohort first; the current fading baseline has only 17 true realizations without restoration out of 26,135.
+
+The team's contract
+
+Rusty defines the constitutional relationships and confirms that the concrete encounter represents the intended question. The builder specifies SDKP observables, record/projection schemas, terrain update rules, interpretation, and permitted actions. The reviewers test counterexamples, leakage, false similarity, and whether controls distinguish relational recognition from counts or extra exposure. An independent runner verifies frozen files and executes the preregistered battery. These are proposed responsibilities, not messages sent or tasks already delegated.
+
+Before building, the team must settle the concrete environment, observable SDKP definitions, historical relationships to preserve, action set, and primary outcome. Do not silently resolve those scientific choices by importing the existing sample-count weight curve. Separate implementation choices from claims about what the organism recognizes.
+
+The standard
+
+History remains history. Terrain remains accumulated structure. Meaning is a testable relationship between a fixed encounter and a changing reader. Evidence still establishes the present conclusion. External authorization still governs permitted constitutional change.
+
+The story stays the same. The reader can come to recognize more in it. Our next task is to make that distinction observable.

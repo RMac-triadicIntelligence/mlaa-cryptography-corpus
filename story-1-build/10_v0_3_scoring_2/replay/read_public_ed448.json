@@ -1,0 +1,10 @@
+{
+  "in_force_with_zero_anchors": 0,
+  "latest_walk": "accepted",
+  "live_or_signer_module_imported": false,
+  "new_receipts_with_verified_signatures": 4,
+  "old_receipts_with_verified_signatures_and_seal_membership": 320,
+  "old_walk": "accepted",
+  "settled_crossings": 4,
+  "settled_foundings": 4
+}

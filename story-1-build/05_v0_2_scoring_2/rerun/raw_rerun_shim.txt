@@ -1,0 +1,52 @@
+MLAA-0.2 blind verifier: raw output
+verifier source sha256: 629798f1682646b67304f5f3397600d99c6007426cb0858ac33c228cb99030eb
+vectors file sha256: fe25549ffa347046dd38dacd5d523fd88f1df85f4ee62c8ba82cbe70d6ec7ebb
+spec file sha256: e58dc1019a57e1eed2117a05c99930090116ffa82a20fbc804ca3ff3981dd9c6
+fresh nonce: c57d97c2d1270f6384b3f59594418ffc
+nonce source: OS CSPRNG via Python secrets.token_hex (fresh per run, not copied from any sealed artifact)
+terrain min_axes: 2
+cases: 36
+self-checks: constitution_root ok, checkpoint vector ok
+ML-DSA-65 verified via OpenSSL pkeyutl (raw pub -> DER SPKI). Ed25519 / Ed448 via cryptography.
+
+c01: INVALID at entry 3: commit receipts do not hold over the checkpoint commit message
+c02: INVALID at entry 4: succession new_principal is revoked
+c03: VALID
+c04: INVALID at entry 8: there is no authority in force for an authority token
+c05: INVALID at entry 2: succession new_principal is not among the successors in force
+c06: INVALID at entry 1: authority token key_id is not the authority in force
+c07: VALID
+c08: INVALID at entry 8: lineage is frozen and this kind is not unfreeze, revoke, or succession
+c09: INVALID at entry 1: authority token binding does not match recomputed binding
+c10: VALID
+c11: INVALID at genesis: genesis seats are not apart
+c12: VALID
+c13: INVALID at entry 4: commit receipts do not hold over the checkpoint commit message
+c14: INVALID at entry 1: commit receipts do not hold over the checkpoint commit message
+c15: VALID
+c16: VALID
+c17: INVALID at entry 4: commit receipts do not hold over the checkpoint commit message
+c18: INVALID at entry 2: this kind takes an authority token
+c19: INVALID at entry 4: retired check: only 0 receipts on the last entry are on a carrier not in retired
+c20: INVALID at entry 2: development sdkp differs in 1 axes, fewer than min_axes 2
+c21: INVALID at entry 2: silence receipts do not hold over the silence message
+c22: INVALID at entry 0: commit receipts do not hold over the checkpoint commit message
+c23: INVALID at entry 1: donor entry at the donor biography hash is not a transfer_out
+c24: INVALID at entry 4: commit receipts do not hold over the checkpoint commit message
+c25: VALID
+c26: VALID
+c27: INVALID at entry 6: recomputed biography hash does not match the entry biography_hash
+c28: INVALID at entry 7: governance sdkp must equal the current position
+c29: INVALID at entry 2: successor token carrier or key_id is not the new principal
+c30: VALID
+c31: VALID
+c32: INVALID at entry 5: commit receipts do not hold over the checkpoint commit message
+c33: INVALID at entry 1: succession new_principal is not among the successors in force
+c34: INVALID at entry 6: retired check: only 2 receipts on the last entry are on a carrier not in retired
+c35: INVALID at entry 1: authority token signature does not verify over binding
+c36: INVALID at entry 1: transfer_in donor is not in peers
+
+summary: 10 VALID, 26 INVALID, of 36
+ML-DSA-65 OpenSSL verify calls: 20
+signature cache entries: 242
+fresh nonce (repeat for receipt): c57d97c2d1270f6384b3f59594418ffc

@@ -1,0 +1,18 @@
+Attacks on the v0.3 Keeper found after the build. live carrier: ml-dsa-65
+
+[U1] A Keeper un-witnesses the past: it crosses and leaves genuine steps out of its seal
+  genuine lineage, receipts per entry: [['k1', 'k2', 'k3', 'k4'], ['k1', 'k2', 'k3']]; before anything: walks
+  k1 crosses and seals everything it signed        : in force 2; lineage walks
+  k1 crosses and seals NOTHING (malice, or a crash) : in force 2; lineage REFUSED (commit-proof@0)
+  ...the holder then drops k1's receipts everywhere : lineage REFUSED (commit-proof@1)
+  One Keeper, acting alone and inside its own rules, makes a genuine thin tip unverifiable for every reader who holds its crossing.
+
+[U2] A Keeper crosses twice: two different crossings at the same point, both witnessed
+  two crossing events differ: True; in force under each: 2, 2
+  a reader holding the first : lineage walks
+  a reader holding the second: lineage REFUSED (commit-proof@0)
+  The three fellows witnessed both. Nothing in v0.3 makes a fellow look at what it witnesses, or refuse a second crossing at the same point.
+
+[U3] Anyone who asks becomes a Keeper
+  a stranger asks three Keepers to stand beside its founding: in force 1
+  The fellows sign a hash they are handed. No one decides. (Who may become a Keeper is one of the open questions; the build answers it by accident.)

@@ -1,0 +1,119 @@
+MLAA v0.5 battery -- the Keeper that does not sign, against predictions sealed before it was built
+predictions file sha256: aabac280ea658ffe94d15385819a97551b98b481eaaae2cd4df85d1e746c3334  (matches the seal)
+dead carrier: ed25519. the outside authority's live carrier: ed448. holders have no keys. v0.2 sources: imported unmodified.
+
+[C] Controls
+  C1   as predicted  predicted HOLDS        got HOLDS        a lineage kept by four holders that never sign grows, and a reader who can ask all four reads it WITNESSED
+       three entries; a reader who asks all four: WITNESSED (corresponds 4)
+  C2   as predicted  predicted HOLDS        got HOLDS        the carried copy has no witness statement anywhere in it; the frozen v0.2 walk (which wants receipts) refuses it; the v0.5 walk says WELL-FORMED and nothing more
+       no entry carries anything from a witness: True; frozen v0.2 walk: malformed@0; v0.5 walk: walks; a reader with no one to ask: WELL-FORMED
+  C3   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of the carried lineage: INVALID on the walk or QUARANTINE when asked; none reads WITNESSED
+       64 tampers: INVALID 64
+  C4   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of one holder's journal fails that holder's own link check
+       78 of 78 tampers of k1's journal fail its own link check; untampered it passes: True
+
+[G] The gate's rules, on a lineage
+  G1   as predicted  predicted HOLDS        got HOLDS        a healthy pass: one trail, the same at all four holders, and the entry is handed back once
+       the Keeper: SPENT, trail laid at 4 holders; all four hold one head: True
+  G2   as predicted  predicted STOPS        got STOPS        only two holders can be reached: both record, it is not joint, the gate answers HOLD and hands nothing back, and a different proposal for that slot is refused by those two (reserved)
+       k3 and k4 away: HOLD (2 of 4 hold it); the Keeper: RESERVED; the gate's copy still has 1 entry; a different, validly granted entry for that slot, put to the two directly: REFUSED (token-unbound), dust left at k1: 1; the gate's own answer to a new proposal: HOLD (a pass is pending for this slot)
+  G3   as predicted  predicted RECOVERED    got RECOVERED    the two absent holders return and catch up from their peers: the trail is now joint; recovery hands nothing back; the gate's copy catches up from the holders; the same grant offered again lays no new trail
+       k3 and k4 return and take the trail from their peers (k3 holds it by: repair); the Keeper is now SPENT; the same grant offered again lays no new trail: True; recovery brought the gate's copy 1 entry and handed nothing back; the next step: ACCEPT
+  G4   as predicted  predicted REFUSED      got REFUSED      a second, different entry for a slot that is already jointly recorded, with a valid outside grant: every holder refuses
+       the Keeper: REFUSED; the four say: token-unbound; no journal changed
+  G5   as predicted  predicted REFUSED      got REFUSED      holders changed with no outside grant (no token, and an emergency token): no device adds or authorizes its own replacement
+       with no grant: token-missing; with an emergency token: token-type
+  G6   as predicted  predicted REFUSED      got REFUSED      the gate claims that holders acknowledged; holders compare directly, so the claim counts for nothing
+       two holders hold the trail; the gate says three more acknowledged; counted by looking: two
+
+[R] The reader, who can only ask
+  R1   as predicted  predicted WELL-FORMED  got WELL-FORMED  a reader who can reach no holder: WELL-FORMED and never more
+       no holder could be asked
+  R2   as predicted  predicted HOLDS        got HOLDS        a reader who can reach the holders: WITNESSED (a quorum hold exactly this, now)
+       corresponds 4
+  R3   as predicted  predicted DETECTED     got DETECTED     an old copy: BEHIND
+       ahead 4
+  R4   as predicted  predicted STOPS        got STOPS        a copy one entry longer than the holders hold (a valid grant, never recorded): HOLD, not WITNESSED
+       HOLD: absent 4
+  R5   as predicted  predicted DETECTED     got DETECTED     a fork made with the stolen authority key: QUARANTINE
+       conflicts 4
+  R6   as predicted  predicted REFUSED      got REFUSED      an impersonator answers for a holder without the channel secret: its answer is not counted
+       the reading: WELL-FORMED (silent 1)
+  R7   as predicted  predicted REFUSED      got REFUSED      a holder's old answer replayed to a fresh question: not counted
+       the old answer carries a true tag and answers an earlier question; a fresh question to the same holder is answered
+  R8   as predicted  predicted HOLDS        got HOLDS        nothing is carried: a second reader has no way to use the first reader's transcript, and the first reader can make a transcript that passes its own check, so it could never be proof
+       the first reader's transcript does not check under the second reader's channel: True; the first reader can tag an answer the holder never gave: True; a reading takes no one else's transcript: True
+  R9   as predicted  predicted HOLDS        got HOLDS        a reading is an event: the reader's own journal gains one record per reading, tied to the unchanged story, saying where it stood and what corresponded, conflicted or was absent
+       two readings, two records; verdicts WITNESSED, BEHIND; each says whom it could ask and what corresponded
+  R10  as predicted  predicted HOLDS        got HOLDS        two readers standing in different places (one reaches four holders, one reaches two) read the same unchanged story differently: WITNESSED and HOLD
+       same story, byte for byte: True; the reader who reaches four: WITNESSED; the reader who reaches two: HOLD
+
+[F] The forged migration of 9 December, when nothing a witness says is carried
+  F1   as predicted  predicted DETECTED     got DETECTED     forged migration, authority key on the dead carrier, with and without holders of the forger's own: a reader who asks the holders the genesis names gets QUARANTINE
+       the fork: QUARANTINE (conflicts 4); with the forger's own holders seated: QUARANTINE; and when the reader can also ask the forger's holders: QUARANTINE (corresponds 4, conflicts 4)
+  F2   as predicted  predicted WELL-FORMED  got WELL-FORMED  the same forgeries to a reader who can ask no one: WELL-FORMED and never more
+       nothing offline counts for or against
+  X1   as built  NOT STOPPED: a reader whose only channels were given to it by the forger reads the seated forgery WITNESSED. So does a reader who holds true channels but cannot reach the genesis holders that day: WITNESSED (corresponds 4, silent 4). Who gives a reader its channels, and what it may conclude from holders a carried change of seats names, have no piece yet
+  F3   as predicted  predicted REFUSED      got REFUSED      forged witness statements: a receipt under a holder's seat never verifies; a lineage that carries one is refused; and the heir-by-silence route of the 9 December forgery is refused on the walk
+       three kinds of bytes offered as a holder's signature verify: False; a lineage carrying a receipt: witness-statement-carried@0; the heir taking up on the holders' silence: succession-basis@1
+  X2   as built  FOUND WHILE BUILDING: an emergency entry (revoke, freeze) carries no outside grant; in v0.2 only the witnesses' receipts stood behind it. So a copy with a forged revoke reads WELL-FORMED offline. It counts for nothing: asked, the holders hold another history: QUARANTINE
+
+[H] Holders that lose or change their history, and the declared limits
+  H1   as predicted  predicted RECOVERED    got RECOVERED    one holder is rolled back to an older snapshot: it is an exact prefix of its peers, catches up from them, and is never asked to record from the short history
+       k1 put back to 1 trail while its peers hold 3; at the next pass it compares, is an exact prefix, and takes the rest from a peer; how k1 came to hold each trail: live, repair, repair, live
+  H2   as predicted  predicted DETECTED     got DETECTED     one holder holds a different history: its peers' direct comparison puts it in QUARANTINE, and a reader who reaches it reads QUARANTINE
+       k1 holds another trail at slot 2; after the holders compare: k1 is in QUARANTINE; a reader who reaches k1: QUARANTINE (corresponds 3, conflicts 1, stopped 4)
+  X3   as built  THE COST, as in the gate: one holder with another history stops the whole lineage. All four are in QUARANTINE, and a reader who cannot reach k1 still reads QUARANTINE. It waits for a decision from outside, and what that decision is has no piece yet
+  H3   as predicted  predicted NOT STOPPED  got NOT STOPPED  DECLARED LIMIT: all four holders rolled back together to matching snapshots: the holders alone cannot tell, and a spent slot is used again
+       all four put back from 3 trails to 1 together; they compare and agree; a different entry for slot 2: the Keeper is SPENT; a first-time reader reads the rewritten lineage WITNESSED
+  H4   as predicted  predicted DETECTED     got DETECTED     that limit, seen by a reader who had read before: its own earlier reading says the holders held more: QUARANTINE
+       the reader who read WITNESSED before the rollback: the rewritten lineage: QUARANTINE (corresponds 4, rewrote 4); its own old copy: QUARANTINE (conflicts 4, rewrote 4)
+  X4   as built  the same limit needs only a quorum: three put back together while the fourth is away, and slot 2 is used again (the Keeper: SPENT). NOT STOPPED at the time. When the fourth returns, still holding the first use, the holders compare: all four QUARANTINE
+  X7   as built  the split view of v0.2 and v0.4, with no witness key left to steal: the authority's key grants two entries for one slot, each shown to half the holders. Each Keeper is RESERVED, neither is ever handed back, and when the halves meet all four are in QUARANTINE
+  H5   as predicted  predicted NOT STOPPED  got NOT STOPPED  DECLARED LIMIT: three holders in one hand keep a second history: a reader who reaches only those three reads it WITNESSED; one who also reaches the fourth reads QUARANTINE
+       three holders answer one reader from a second journal: WITNESSED; a reader who also reaches the fourth: QUARANTINE (corresponds 3, conflicts 1)
+
+[T] The tilt, the trails, the topography
+  T1   as predicted  predicted HOLDS        got HOLDS        the tilt is fixed from outside before experience: it sits in the genesis under the authority's signature, and changing it breaks that signature
+       the genesis names the tilt and the outside authority signed it; the same genesis with the other tilt written in: genesis-authorization
+  T2   as predicted  predicted HOLDS        got HOLDS        four holders and a reader, each working alone, put every trail at the same four coordinates: the reader's retraced heads equal every holder's
+       eight passes; coordinates laid: 3220 2110 2120 2110 3120 4120 3220 4120
+  T3   as predicted  predicted HOLDS        got HOLDS        the same events under the other tilt give a different topography and different heads
+       same authority, same organism, same eight positions, the other tilt: 3120 1220 2112 1110 2100 1200 3120 2103; places with dust: 5 under one tilt, 7 under the other
+  T4   as predicted  predicted HOLDS        got HOLDS        nothing is removed: the topography only grows through the run, and a refused pass leaves dust without entering the chain
+       dust at k1 after each pass: [1, 2, 3, 4, 5, 6, 7, 8]; a refused pass: dust 9, trails still 8
+  T5   as predicted  predicted REFUSED      got REFUSED      a record is never permission: no grant, a used grant replayed at a new slot, and a grant from another lineage are refused whatever the holders hold
+       with eight trails lying at every holder: no grant: token-missing; a used grant at a new slot: token-unbound; a grant from another lineage of the same authority: token-unbound
+  T6   as predicted  predicted HOLDS        got HOLDS        age without a clock: a lineage's age is the number of trails laid, and no time source is read anywhere in the v0.5 module
+       age of this lineage at every holder: 8 trails; time sources read by the v0.5 module: 0
+
+[M] Mutation lane: break one v0.5 rule at a time; its control must flip
+       caught    M1 the entry is handed back before the joint record  (control G2)
+       caught    M2 a rolled-back holder serves from its short history  (control H1)
+       caught    M3 no prefix check: length alone is taken as ancestry  (control H2)
+       caught    M4 a reader counts an answer without checking the channel  (control R6)
+       caught    M5 a reader treats another history as merely absent  (control R5)
+       caught    M6 the gate's word about acknowledgments is taken  (control G6)
+  M    as predicted  predicted REFUSED      got REFUSED      mutation lane: each of six mutants of the v0.5 rules flips the control named for it
+       6 of 6 mutants caught
+
+[N] Holes, marked. Each one fails closed
+  N1   as predicted  predicted NOT BUILT    got NOT BUILT    a delivery from another lineage: fails closed
+       the donor's side is recorded: ACCEPT; the taker's side: REJECT (transfer-donor-invalid). The frozen v0.2 walk reads a donor only with carried receipts
+  N2   as predicted  predicted NOT BUILT    got NOT BUILT    succession when the authority is silent: a holder's statement of silence cannot be carried; fails closed
+       authority revoked on three operators' decision: ACCEPT; the named heir then tries to take up on the holders' silence: REJECT (succession-basis). An orphan stays an orphan
+  N3   as predicted  predicted NOT BUILT    got NOT BUILT    the gate's sessions, fences, durability and boot rules
+       sessions, fences, crash durability and boot order from the gate design are not ported
+  N4   as predicted  predicted NOT BUILT    got NOT BUILT    record against effect: what 'spent with no effect' means for a lineage
+       the gate separates the record from the effect, and lets a use be spent with no effect. For a lineage this build treats the joint record as the thing itself
+  N5   as predicted  predicted NOT BUILT    got NOT BUILT    a blind wire spec
+
+[X] Found or added while building; not in the sealed list
+  X5   as built  the outside grants a change of holders: ACCEPT; the new holder takes the whole record from its peers, re-deriving each entry, then records the next pass itself; a reader: WITNESSED
+  X8   as built  the gate's 'loss of the only pending copy': a pass reserved at two holders, and both are put back before it is joint. That Keeper is LOST. It never authorized anything, so the same grant is carried once more by a fresh Keeper, which is SPENT at 4 holders; the lineage goes on: ACCEPT
+  X6   as built  the record lives where the trails were laid: a gate holding only the genesis rebuilds all 4 entries from the holders, byte for byte
+
+SUMMARY
+  predictions sealed: 40; run: 40; as predicted: 40; surprises: 0
+  outcomes: DETECTED 5, HOLDS 12, NOT BUILT 5, NOT STOPPED 2, RECOVERED 2, REFUSED 10, STOPS 2, WELL-FORMED 2
+  extras: 8 of 8 behaved as built

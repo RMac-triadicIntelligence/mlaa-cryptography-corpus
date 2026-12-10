@@ -1,0 +1,116 @@
+Forged-migration attack on v0.2 'a sealed tip seals the past'
+frozen v0.2 sources: unmodified. dead carrier: ed25519. live carrier: ed448. quorum 3 of 4.
+
+[1  4+0, never migrated] founding witnesses 4+0 (dead+live); authority on ed25519; heir on none; honest migration done: False
+    adversary: authority key is on the dead carrier: sign as the authority
+    genuine lineage   audit offline, carrier retired : UNRESOLVED
+    genuine lineage   audit with witnesses consulted : VALID
+    plain fork (battery E2), dead carrier retired    : False tip-not-sealed@0
+    FORK  walk, nothing retired                      : True ok
+    FORK  walk, dead carrier retired                 : True ok
+    FORK  v0.2 audit offline, carrier retired        : GENUINE
+    FORK  v0.2 audit, verifier's witnesses reachable : GENUINE  (tip sealed by a quorum on trusted carriers; freshness not confirmed)
+    most seats the retired carrier ever held          : genuine 4, fork 4
+    repair A  forgeable points in the history         : genuine [0, 1, 2], fork [0]
+    repair B  verifier asks its OWN known witnesses   : {'fork': 4}
+
+[2  4+0, migrated in time] founding witnesses 4+0 (dead+live); authority on ed25519; heir on none; honest migration done: True
+    adversary: authority key is on the dead carrier: sign as the authority
+    genuine lineage   audit offline, carrier retired : GENUINE
+    genuine lineage   audit with witnesses consulted : VALID
+    plain fork (battery E2), dead carrier retired    : False tip-not-sealed@0
+    FORK  walk, nothing retired                      : True ok
+    FORK  walk, dead carrier retired                 : True ok
+    FORK  v0.2 audit offline, carrier retired        : GENUINE
+    FORK  v0.2 audit, verifier's witnesses reachable : GENUINE  (tip sealed by a quorum on trusted carriers; freshness not confirmed)
+    most seats the retired carrier ever held          : genuine 4, fork 4
+    repair A  forgeable points in the history         : genuine [0, 1, 2], fork [0]
+    repair B  verifier asks its OWN known witnesses   : {'fork': 8}
+
+[3  3+1, migrated in time] founding witnesses 3+1 (dead+live); authority on ed25519; heir on none; honest migration done: True
+    adversary: authority key is on the dead carrier: sign as the authority
+    genuine lineage   audit offline, carrier retired : GENUINE
+    genuine lineage   audit with witnesses consulted : VALID
+    plain fork (battery E2), dead carrier retired    : False tip-not-sealed@0
+    FORK  walk, nothing retired                      : True ok
+    FORK  walk, dead carrier retired                 : True ok
+    FORK  v0.2 audit offline, carrier retired        : GENUINE
+    FORK  v0.2 audit, verifier's witnesses reachable : GENUINE  (tip sealed by a quorum on trusted carriers; freshness not confirmed)
+    most seats the retired carrier ever held          : genuine 3, fork 3
+    repair A  forgeable points in the history         : genuine [0, 1, 2], fork [0]
+    repair B  verifier asks its OWN known witnesses   : {'fork': 7}
+
+[4  2+2, migrated in time] founding witnesses 2+2 (dead+live); authority on ed25519; heir on none; honest migration done: True
+    adversary: authority key is on the dead carrier: sign as the authority
+    genuine lineage   audit offline, carrier retired : GENUINE
+    genuine lineage   audit with witnesses consulted : VALID
+    plain fork (battery E2), dead carrier retired    : False commit-proof@0
+    FORK  walk, nothing retired                      : False commit-proof@0
+    FORK  walk, dead carrier retired                 : False commit-proof@0
+    FORK  v0.2 audit offline, carrier retired        : INVALID
+    FORK  v0.2 audit, verifier's witnesses reachable : INVALID  (commit-proof@0)
+    most seats the retired carrier ever held          : genuine 2, fork 2
+    repair A  forgeable points in the history         : genuine none, fork none
+    repair B  verifier asks its OWN known witnesses   : fork does not walk
+
+[5  1+3, migrated in time] founding witnesses 1+3 (dead+live); authority on ed25519; heir on none; honest migration done: True
+    adversary: authority key is on the dead carrier: sign as the authority
+    genuine lineage   audit offline, carrier retired : GENUINE
+    genuine lineage   audit with witnesses consulted : VALID
+    plain fork (battery E2), dead carrier retired    : False commit-proof@0
+    FORK  walk, nothing retired                      : False commit-proof@0
+    FORK  walk, dead carrier retired                 : False commit-proof@0
+    FORK  v0.2 audit offline, carrier retired        : INVALID
+    FORK  v0.2 audit, verifier's witnesses reachable : INVALID  (commit-proof@0)
+    most seats the retired carrier ever held          : genuine 1, fork 1
+    repair A  forgeable points in the history         : genuine none, fork none
+    repair B  verifier asks its OWN known witnesses   : fork does not walk
+
+[6  4+0, authority safe, heir on dead carrier] founding witnesses 4+0 (dead+live); authority on ed448; heir on ed25519; honest migration done: True
+    adversary: authority key is safe; heir key is on the dead carrier: emergency revoke, forged silence, take up as heir
+    genuine lineage   audit offline, carrier retired : GENUINE
+    genuine lineage   audit with witnesses consulted : VALID
+    FORK  walk, nothing retired                      : True ok
+    FORK  walk, dead carrier retired                 : True ok
+    FORK  v0.2 audit offline, carrier retired        : GENUINE
+    FORK  v0.2 audit, verifier's witnesses reachable : GENUINE  (tip sealed by a quorum on trusted carriers; freshness not confirmed)
+    most seats the retired carrier ever held          : genuine 4, fork 4
+    repair A  forgeable points in the history         : genuine [0, 1, 2], fork [0, 1, 2]
+    repair B  verifier asks its OWN known witnesses   : {'ahead': 4, 'fork': 4}
+
+[7  4+0, authority safe, heir safe] founding witnesses 4+0 (dead+live); authority on ed448; heir on ed448; honest migration done: True
+    adversary: neither authority nor heir key is on the dead carrier: only forged receipts are available
+    genuine lineage   audit offline, carrier retired : GENUINE
+    genuine lineage   audit with witnesses consulted : VALID
+    FORK  walk, nothing retired                      : False token-type@0
+    FORK  walk, dead carrier retired                 : False token-type@0
+    FORK  v0.2 audit offline, carrier retired        : INVALID
+    FORK  v0.2 audit, verifier's witnesses reachable : INVALID  (token-type@0)
+    most seats the retired carrier ever held          : genuine 4, fork 4
+    repair A  forgeable points in the history         : genuine none, fork none
+    repair B  verifier asks its OWN known witnesses   : fork does not walk
+
+[8  4+0, authority safe, no heir] founding witnesses 4+0 (dead+live); authority on ed448; heir on none; honest migration done: True
+    adversary: neither authority nor heir key is on the dead carrier: only forged receipts are available
+    genuine lineage   audit offline, carrier retired : GENUINE
+    genuine lineage   audit with witnesses consulted : VALID
+    FORK  walk, nothing retired                      : False token-type@0
+    FORK  walk, dead carrier retired                 : False token-type@0
+    FORK  v0.2 audit offline, carrier retired        : INVALID
+    FORK  v0.2 audit, verifier's witnesses reachable : INVALID  (token-type@0)
+    most seats the retired carrier ever held          : genuine 4, fork 4
+    repair A  forgeable points in the history         : genuine none, fork none
+    repair B  verifier asks its OWN known witnesses   : fork does not walk
+
+SUMMARY
+  1  4+0, never migrated                         forgery accepted offline, carrier retired: YES | v0.2 audit, witnesses reachable: GENUINE | repair A: flags the genuine lineage too | repair B: fork
+  2  4+0, migrated in time                       forgery accepted offline, carrier retired: YES | v0.2 audit, witnesses reachable: GENUINE | repair A: flags the genuine lineage too | repair B: fork
+  3  3+1, migrated in time                       forgery accepted offline, carrier retired: YES | v0.2 audit, witnesses reachable: GENUINE | repair A: flags the genuine lineage too | repair B: fork
+  4  2+2, migrated in time                       forgery accepted offline, carrier retired: no  | v0.2 audit, witnesses reachable: INVALID | repair A: genuine lineage clean | repair B: n/a
+  5  1+3, migrated in time                       forgery accepted offline, carrier retired: no  | v0.2 audit, witnesses reachable: INVALID | repair A: genuine lineage clean | repair B: n/a
+  6  4+0, authority safe, heir on dead carrier   forgery accepted offline, carrier retired: YES | v0.2 audit, witnesses reachable: GENUINE | repair A: flags the genuine lineage too | repair B: fork
+  7  4+0, authority safe, heir safe              forgery accepted offline, carrier retired: no  | v0.2 audit, witnesses reachable: INVALID | repair A: genuine lineage clean | repair B: n/a
+  8  4+0, authority safe, no heir                forgery accepted offline, carrier retired: no  | v0.2 audit, witnesses reachable: INVALID | repair A: genuine lineage clean | repair B: n/a
+
+cases where the forgery is accepted: 1, 2, 3, 6
+condition in every one of them: at the fork point the dead carrier held a quorum of witness seats AND the authority key or an heir key.

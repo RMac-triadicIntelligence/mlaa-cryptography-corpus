@@ -1,0 +1,97 @@
+MLAA v0.3 battery -- the Keeper, against predictions sealed before it was built
+predictions file sha256: 82a2f45b09e891e7a85cd59d2bf941b1bdf39a039497f1055f1e6171cb56f8f0  (matches the seal)
+dead carrier: ed25519. live carrier: ml-dsa-65. v0.2 sources: imported unmodified.
+
+[C] Controls
+  C1   as predicted  predicted HOLDS        got HOLDS        a genuine lineage whose four seats name Keepers walks
+  C2   as predicted  predicted HOLDS        got HOLDS        all four Keepers cross to a new carrier; the watched lineage is byte-identical, nothing re-signed, and it still walks
+       lineage byte-identical after four crossings: True; walks: True; grows on under the new keys: True; substrates now ['ml-dsa-65']
+  C3   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of the lineage bundle
+       86 of 86 tampers refused
+  C4   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of a Keeper's own line stops that line being in force at its full length
+       114 of 114 tampers of a Keeper's own line stop it at less than full length
+
+[N] The Keeper's rules, one refusal each
+  N1   as predicted  predicted REFUSED      got REFUSED      a receipt under a key the Keeper has crossed away from, for a step not in its seal
+  N2   as predicted  predicted REFUSED      got REFUSED      a Keeper crossing to a key that does not match its earlier commitment
+  N3   as predicted  predicted REFUSED      got REFUSED      a Keeper counted as a witness of its own crossing
+  N4   as predicted  predicted REFUSED      got REFUSED      a Keeper crossing witnessed by fewer than three fellows
+  N5   as predicted  predicted REFUSED      got REFUSED      a new Keeper founded beside no Keeper in force, and not one of the reader's first Keepers
+  N6   as predicted  predicted REFUSED      got REFUSED      a ring: three new Keepers found each other
+  N7   as predicted  predicted REFUSED      got REFUSED      a receipt citing a point on a Keeper's line beyond what the reader holds
+  N8   as predicted  predicted REFUSED      got REFUSED      an entry whose seat names a Keeper the reader has not settled
+  N9   as predicted  predicted REFUSED      got REFUSED      a Keeper crossing not signed by the key it is leaving
+
+[T1] The forged migration of 9 December
+  T1a  as predicted  predicted REFUSED      got REFUSED      forged migration; reader holds the Keepers' current lines; all three layouts where v0.2 accepted it
+  T1b  as predicted  predicted WELL-FORMED  got WELL-FORMED  the same forgery shown to a reader whose copies of the Keeper lines predate the crossings
+  T1c  as predicted  predicted WELL-FORMED  got WELL-FORMED  the forgery when the Keepers never crossed off the dead carrier
+  T1d  as predicted  predicted REFUSED      got REFUSED      the forger seats Keepers of its own by a forged witness change; reader holds current lines
+  T1e  as predicted  predicted DETECTED     got DETECTED     T1b and T1c, when the reader asks the Keepers the GENESIS names: they answer fork, verdict INVALID
+       Keepers never crossed, asked -> INVALID
+       four first keys on the dead carrier, authority on it too: current lines -> plain commit-proof, own Keepers keeper-not-settled; stale lines -> walks True/True; asked -> INVALID/INVALID
+       three of four first keys on the dead carrier, authority on it too: current lines -> plain commit-proof, own Keepers keeper-not-settled; stale lines -> walks True/True; asked -> INVALID/INVALID
+       four first keys on the dead carrier, authority safe, heir on it: current lines -> plain commit-proof, own Keepers keeper-not-settled; stale lines -> walks True/True; asked -> INVALID/INVALID
+
+[T2] The split view
+  T2a  as predicted  predicted WELL-FORMED  got WELL-FORMED  split view: two Keepers' current keys and the authority key stolen; two histories at one slot both walk
+       k3, shown only the forger's entry, signs: ok; the real entry: ACCEPT, signed by k1, k2, k4
+  T2b  as predicted  predicted DETECTED     got DETECTED     one scout round shows two Keepers holding different steps at the same slot
+       3 pair(s) of Keepers hold different steps at slot 2
+  T2c  as predicted  predicted RECOVERED    got RECOVERED    after the two robbed Keepers cross and seal what they really witnessed, the forger's history is refused by the walk
+       after k1 and k2 cross: forger's history commit-proof@1; real history walks: True
+
+[T3] The thin tip, and a Keeper that dies
+  T3a  as predicted  predicted HOLDS        got HOLDS        thin tip: a step witnessed by exactly three; one of them later crosses off a dying carrier; the lineage still walks with nothing re-signed
+       tip signed by k1, k2, k3; k1 then leaves the dying carrier; nothing re-signed
+  T3b  as predicted  predicted NOT STOPPED  got NOT STOPPED  a Keeper that dies without crossing: its last key stays in force, and whoever later holds that key signs as that one seat
+       k1 died without crossing; a receipt forged with its last key is taken as its seat's
+
+[T4] One Keeper of four has crossed
+  T4   as predicted  predicted WELL-FORMED  got WELL-FORMED  one Keeper of four has crossed, three still on the dead carrier, authority key on it too: the forgery walks; asking the Keepers gives INVALID
+       asking the Keepers -> INVALID
+
+[T5] The ring, and three Keepers in one hand
+  T5a  as predicted  predicted REFUSED      got REFUSED      the ring at founding (same as N6)
+  T5b  as predicted  predicted NOT STOPPED  got NOT STOPPED  three settled Keepers in one hand, with the authority key: their history walks; asking gives VALID if the honest fourth is unreachable, DISPUTED if it is reachable
+       k4, shown a second history, signs: ok; both walk: True; asked with k4 -> DISPUTED; with k4 unreachable -> VALID
+
+[T6] A Keeper's own key is stolen
+  T6a  as predicted  predicted NOT STOPPED  got NOT STOPPED  a Keeper's current key is stolen: a receipt forged as that seat is accepted while it has not crossed
+  T6b  as predicted  predicted REFUSED      got REFUSED      the thief tries to cross the Keeper's line itself, without the committed next key
+       even with three fellows witnessing it
+  T6c  as predicted  predicted RECOVERED    got RECOVERED    after the genuine Keeper crosses, the receipts forged under the stolen key fall
+       forged receipt: commit-proof@1; the real entry still walks: True
+  T6d  as predicted  predicted NOT STOPPED  got NOT STOPPED  the thief also holds the committed next key: it crosses as the Keeper (custody is outside any walk)
+
+[T7] The orphan
+  T7   as predicted  predicted HOLDS        got HOLDS        an orphaned lineage (authority revoked, no heir): its Keepers cross on their own and the lineage still walks, unchanged
+       authority revoked, no heir; four Keepers then cross on their own; lineage unchanged and walks: True; a new entry: REJECT (window)
+  T8   as predicted  predicted NOT BUILT    got NOT BUILT    a fresh blind round from a v0.3 wire spec
+
+[A] Asking the Keepers
+  A1   as predicted  predicted HOLDS        got HOLDS        genuine lineage, Keepers asked: VALID
+  A2   as predicted  predicted DETECTED     got DETECTED     an old snapshot, Keepers asked: BEHIND
+  A3   as predicted  predicted DETECTED     got DETECTED     a fork that names the forger's own Keepers, shown to a stale reader: the Keepers the genesis names are asked, verdict INVALID (v0.2 said GENUINE)
+       INVALID: 4 Keeper(s) named in this lineage hold another history
+  A4   as predicted  predicted WELL-FORMED  got WELL-FORMED  no Keeper reachable: the verdict is WELL-FORMED and never VALID
+
+[M] Mutation lane: break one Keeper rule at a time; its control must flip
+       caught    M1 the arriving key need not match the commitment  (control N2)
+       SURVIVED  M2 a Keeper may witness its own crossing  (control N3)
+       caught    M3 one fellow is enough  (control N4)
+       caught    M4 any Keeper whose line holds together counts, in force or not  (control N6)
+       caught    M5 the seal is not checked  (control N1)
+       caught    M6 the key being left need not sign  (control N9)
+       caught    M7 any Keeper may be its own beginning  (control N5)
+  M    SURPRISE      predicted REFUSED      got WELL-FORMED  mutation lane: each of seven mutants of the Keeper rules flips the control named for it
+       6 of 7 mutants caught
+
+[X] Found while building; not in the sealed list
+  X1   a Keeper named as an heir to authority: keeper-may-not-authorize  (K2: a Keeper witnesses and does nothing else)
+
+SUMMARY
+  predictions sealed: 37; run: 37; as predicted: 36; surprises: 1
+  SURPRISE M: predicted REFUSED, got WELL-FORMED
+  outcomes: DETECTED 4, HOLDS 5, NOT BUILT 1, NOT STOPPED 4, RECOVERED 2, REFUSED 15, WELL-FORMED 6
+  extras: 1 of 1 behaved as built

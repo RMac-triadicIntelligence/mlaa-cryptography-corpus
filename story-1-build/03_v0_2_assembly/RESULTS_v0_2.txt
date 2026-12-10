@@ -1,0 +1,321 @@
+MLAA v0.2 battery -- assembled from Reykjavik v0.7 s3 and Humble Seed v0.7.1
+carriers available to this verifier: ed25519, ed448, ml-dsa-65
+
+[S] Structure -- what is mounted
+  PASS  S1       the walk is verifier-only: no private keys, no signing, no key generation
+  PASS  S2       the walk does not import the Humble Seed kernel; it recomputes the checkpoint hash from the format
+  PASS  S3       kernel file is Humble Seed v0.7.1 byte for byte  [8b849cd0710c8c33...]
+  PASS  S4       a witness node's ledger IS the kernel's OwnerWitness class, not a copy
+  PASS  S5       the second verifier imports nothing from the reference or the kernel
+  PASS  S6       every mutation target is found in the walk exactly as many times as expected  [24 targets]
+
+==============================================================================
+RUN with era-2 carrier = ml-dsa-65
+==============================================================================
+
+[A] Reference lineages  (authorities: ed25519 -> ml-dsa-65; witnesses: ed25519, ed25519, ml-dsa-65, ml-dsa-65)
+  PASS  A1.pq    lineage A walks from genesis to tip, every entry carrying a witness quorum  [walk -> True, ok]
+  PASS  A2.pq    lineage B walks, including into donor A at the transfer  [walk -> True, ok]
+  PASS  A3.pq    development and governance are both in the record  [7 + 3 entries: forgiveness, mutation, succession, succession_constitution, transfer_in, transfer_out]
+  PASS  A4.pq    A crosses a carrier boundary; the incoming authority signed its own acceptance  [ed25519 ed25519 ml-dsa-65 ml-dsa-65 ml-dsa-65 ml-dsa-65 ml-dsa-65]
+  PASS  A5.pq    audit (identity pinned outside, then walk, then witness): both lineages VALID  [A VALID, B VALID]
+  PASS  A6.pq    walk and kernel computed the same checkpoint hash at every record, on every node  [136 agreements, 0 disagreements; 4 receipts on each of 10 entries]
+  PASS  A7.pq    every development entry went through dwelling; dwelling is empty afterwards
+
+[B] Live gate, dwelling medium, commit ledger
+  PASS  B1.pq    no token: the proposal dwells; nothing is written  [('DWELL', 'token-missing')]
+  PASS  B2.pq    valid token but no open window: refused  [('REJECT', 'window')]
+  PASS  B3.pq    the organism cannot open its own window  [opened=False]
+  PASS  B4.pq    token issued for a different proposal: refused  [('REJECT', 'token-unbound')]
+  PASS  B5.pq    token issued by the organism itself: refused  [('REJECT', 'token-not-external')]
+  PASS  B6.pq    a proposal that never dwelt cannot be submitted  [('REJECT', 'not-dwelt')]
+  PASS  B7.pq    pure counter, properly authorized: refused  [('REJECT', 'terrain')]
+  PASS  B8.pq    development cannot go round dwelling and window; governance cannot be dressed as a proposal  [not-governance, not-development]
+  PASS  B9.pq    a witness runs the constitution before it records: the organism cannot make one record an unauthorized entry  [4 of 4 refuse: token-not-external]
+  PASS  B10.pq   two witnesses down: no quorum, nothing written, and no witness recorded anything  [('REJECT', 'quorum:down')]
+  PASS  B11.pq   one witness down: three record and sign; the entry is written  [('ACCEPT', 'ok')]
+  PASS  B12.pq   the kernel's own rule fires: a replayed birth, a skipped sequence and a forked parent are all refused  [Non-successor checkpoint; Non-successor checkpoint; Forked parent]
+  PASS  B13.pq   a window is spent by one crossing: the same token is refused, then accepted under a new window  [window then ok]
+  PASS  B13b.pq  the witness that was away followed the entry it missed, proof and all, before signing the next: four receipts, one head  [4 receipts; 1 distinct head among 4 ledgers]
+  PASS  B14.pq   the emergency path needs each witness's own operator: without them, no witness signs  [('REJECT', 'quorum:no-operator-approval')]
+  PASS  B15.pq   dwelling is a separate medium; the organism object holds its own key and nothing else
+
+[C] Negative controls (walk must refuse, for the stated reason, at the stated entry)
+  PASS  N1.pq    entry with no token  [expected token-missing@1; got token-missing@1]
+  PASS  N2.pq    token issued by the organism's own key  [expected token-not-external@1; got token-not-external@1]
+  PASS  N3.pq    a genuine token replayed at another position  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4.pq    proposal altered after authorization  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4b.pq   proposal altered and the token's binding rewritten to match  [expected token-signature@1; got token-signature@1]
+  PASS  N5.pq    token from an authority that is not this lineage's  [expected token-key@1; got token-key@1]
+  PASS  N6.pq    the outgoing authority signing after it handed over  [expected token-key@4; got token-key@4]
+  PASS  N7.pq    pure counter, signed by the true authority and carrying four receipts  [expected terrain@2; got terrain@2]
+  PASS  N8.pq    biography hash altered at the tip  [expected biography-hash@6; got biography-hash@6]
+  PASS  N9.pq    an entry erased from history  [expected token-unbound@1; got token-unbound@1]
+  PASS  N10.pq   two entries reordered  [expected token-unbound@0; got token-unbound@0]
+  PASS  N13.pq   lineage founded by the organism itself  [expected role-overlap; got role-overlap]
+  PASS  N14.pq   genesis authorization that does not verify  [expected genesis-authorization; got genesis-authorization]
+  PASS  N15.pq   genesis altered under a genuine authorization  [expected genesis-authorization; got genesis-authorization]
+  PASS  N16.pq   transfer-in with the donor lineage not available  [expected transfer-donor-missing@1; got transfer-donor-missing@1]
+  PASS  N17.pq   transfer-in pointing at a donor entry that is not a transfer to it  [expected transfer-cross-hash@1; got transfer-cross-hash@1]
+  PASS  N18.pq   transfer-in whose donor lineage does not verify  [expected transfer-donor-invalid@1; got transfer-donor-invalid@1]
+  PASS  N19.pq   coordinates of the tip rewritten by the ledger-holder  [expected token-unbound@6; got token-unbound@6]
+  PASS  N20.pq   token's key name rewritten  [expected token-key@1; got token-key@1]
+  PASS  N21.pq   entry replayed into a twin lineage (same authority, organism and witnesses)  [expected token-unbound@0; got token-unbound@0]
+  PASS  W1.pq    entry carrying only two receipts  [expected commit-proof@4; got commit-proof@4]
+  PASS  W2.pq    a receipt from a node that is not a witness of this lineage  [expected commit-proof@4; got commit-proof@4]
+  PASS  W3.pq    the same witness counted twice to reach three  [expected commit-proof@4; got commit-proof@4]
+  PASS  W4.pq    receipts replayed from another entry  [expected commit-proof@1; got commit-proof@1]
+  PASS  W5.pq    four receipts listed, one of them false  [expected commit-proof@4; got commit-proof@4]
+  PASS  W6.pq    genesis seating the organism as a witness  [expected role-overlap; got role-overlap]
+  PASS  W7.pq    genesis seating the authority as one of its own witnesses  [expected role-overlap; got role-overlap]
+  PASS  W8.pq    genesis with three witnesses  [expected malformed; got malformed]
+  PASS  W9.pq    genesis with a witness on a carrier this verifier cannot check  [expected carrier-unknown; got carrier-unknown]
+  PASS  G1.pq    all four witnesses together try to write a mutation without the authority  [expected token-type@2; got token-type@2]
+  PASS  G2.pq    succession signed by the outgoing authority alone; the successor never accepted  [expected token-type@2; got token-type@2]
+  PASS  G3.pq    the true authority hands over to a key it never designated  [expected succession-undesignated@2; got succession-undesignated@2]
+  PASS  G4.pq    designated successor named, but someone else signed the acceptance  [expected token-signature@2; got token-signature@2]
+  PASS  G5.pq    successor takes up by silence with only two witnesses attesting  [expected succession-basis@2; got succession-basis@2]
+  PASS  G6.pq    handoff signed by someone who is not the authority  [expected succession-basis@2; got succession-basis@2]
+  PASS  G7.pq    authority designates the organism as its successor  [expected role-overlap@7; got role-overlap@7]
+  PASS  G8.pq    authority designates one of the witnesses as its successor  [expected role-overlap@7; got role-overlap@7]
+  PASS  G9.pq    witness change that seats the organism  [expected role-overlap@7; got role-overlap@7]
+  PASS  G10.pq   witness change to a carrier this verifier cannot check  [expected carrier-unknown@7; got carrier-unknown@7]
+  PASS  G11.pq   revocation aimed at a key that is not the authority in force  [expected revoke-target@7; got revoke-target@7]
+  PASS  G12.pq   a revoked authority signs anyway  [expected authority-vacant@8; got authority-vacant@8]
+  PASS  G13.pq   development on a frozen lineage, signed by the true authority  [expected frozen@8; got frozen@8]
+  PASS  G14.pq   unfreeze on a lineage that is not frozen  [expected freeze-state@7; got freeze-state@7]
+  PASS  G15.pq   a governance entry that also moves the organism's position  [expected governance-moved@7; got governance-moved@7]
+  PASS  G16.pq   two witnesses try to revoke the authority  [expected commit-proof@7; got commit-proof@7]
+  PASS  G17.pq   an authority names itself heir, is revoked, and comes back by 'silence' with three witnesses helping  [expected succession-revoked@4; got succession-revoked@4]
+
+[D] Mutation lane (switch one check off in a copy of the walk; its attack must flip)
+  PASS  D1.pq    [genesis roles] off -> 'lineage founded by the organism itself' is ACCEPTED  [canon: refused role-overlap; mutant: accepted]
+  PASS  D2.pq    [genesis signature] off -> 'genesis authorization that does not verify' is ACCEPTED  [canon: refused genesis-authorization; mutant: accepted]
+  PASS  D3.pq    [genesis carriers] off -> 'genesis with a witness on a carrier this verifier cannot check' is ACCEPTED  [canon: refused carrier-unknown; mutant: accepted]
+  PASS  D4.pq    [frozen] off -> 'development on a frozen lineage, signed by the true authority' is ACCEPTED  [canon: refused frozen; mutant: accepted]
+  PASS  D5.pq    [who may authorize what] off -> 'all four witnesses together try to write a mutation without the authority' is ACCEPTED  [canon: refused token-type; mutant: accepted]
+  PASS  D6.pq    [v0.1 4.2 binds] off -> 'replayed token at the tip' is ACCEPTED  [canon: refused token-unbound; mutant: accepted]
+  PASS  D7.pq    [v0.1 4.3 key in force] off -> 'token's key name rewritten at the tip' is ACCEPTED  [canon: refused token-key; mutant: accepted]
+  PASS  D8.pq    [v0.1 4.3 signature] off -> 'altered proposal + rewritten binding at the tip' is ACCEPTED  [canon: refused token-signature; mutant: accepted]
+  PASS  D9.pq    [v0.1 4.4 terrain] off -> 'pure counter, signed by the true authority and carrying four receipts' is ACCEPTED  [canon: refused terrain; mutant: accepted]
+  PASS  D10.pq   [v0.1 4.5 biography] off -> 'biography hash altered at the tip, receipts re-signed to match' is ACCEPTED  [canon: refused biography-hash; mutant: accepted]
+  PASS  D11.pq   [successor designated] off -> 'the true authority hands over to a key it never designated' is ACCEPTED  [canon: refused succession-undesignated; mutant: accepted]
+  PASS  D12.pq   [revoked key cannot return] off -> 'an authority names itself heir, is revoked, and comes back by 'silence' with three witnesses helping' is ACCEPTED  [canon: refused succession-revoked; mutant: accepted]
+  PASS  D13.pq   [successor accepts] off -> 'designated successor named, but someone else signed the acceptance' is ACCEPTED  [canon: refused token-signature; mutant: accepted]
+  PASS  D14.pq   [succession basis] off -> 'handoff signed by someone who is not the authority' is ACCEPTED  [canon: refused succession-basis; mutant: accepted]
+  PASS  D15.pq   [governance does not move] off -> 'a governance entry that also moves the organism's position' is ACCEPTED  [canon: refused governance-moved; mutant: accepted]
+  PASS  D16.pq   [roles at designation] off -> 'authority designates the organism as its successor' is ACCEPTED  [canon: refused role-overlap; mutant: accepted]
+  PASS  D17.pq   [roles at witness change] off -> 'witness change that seats the organism' is ACCEPTED  [canon: refused role-overlap; mutant: accepted]
+  PASS  D18.pq   [revoke target] off -> 'revocation aimed at a key that is not the authority in force' is ACCEPTED  [canon: refused revoke-target; mutant: accepted]
+  PASS  D19.pq   [unfreeze only when frozen] off -> 'unfreeze on a lineage that is not frozen' is ACCEPTED  [canon: refused freeze-state; mutant: accepted]
+  PASS  D20.pq   [commit proof] off -> 'entry carrying only two receipts' is ACCEPTED  [canon: refused commit-proof; mutant: accepted]
+  PASS  D21.pq   [receipt from a distinct witness] off -> 'the same witness counted twice to reach three' is ACCEPTED  [canon: refused commit-proof; mutant: accepted]
+  PASS  D22.pq   [receipt signature] off -> 'receipts replayed from another entry' is ACCEPTED  [canon: refused commit-proof; mutant: accepted]
+  PASS  D23.pq   [transfer walks into donor] off -> 'transfer-in with the donor lineage not available' is ACCEPTED  [canon: refused transfer-donor-missing; mutant: accepted]
+  PASS  D24.pq   [v0.1 4.1 is_external] off alone -> self-issued token still refused (by the key-in-force line)  [token-key@1]
+
+[E] The v0.1 findings, run again under v0.2
+  PASS  E1.pq    witnesses 4+0 (whole quorum on the dead carrier): REPRODUCED, the fork still walks offline  [walk(fork) = True]
+  PASS  E2.pq    ...a verifier that has retired the carrier refuses it, and a consulted witness calls it INVALID  [retired: tip-not-sealed; audit: INVALID, off-witness]
+  PASS  E3.pq    ...genuine A: VALID when witnesses are consulted; offline with the carrier retired it is held UNRESOLVED  [consulted VALID; offline UNRESOLVED]
+  PASS  E4.pq    witnesses 2+2 (no carrier holds a quorum): the fork is refused by the walk alone, offline  [walk(fork): commit-proof@0; 2 forged receipts < 3]
+  PASS  E5.pq    ...genuine A: VALID when consulted; offline with the carrier retired, UNRESOLVED until witnesses are asked or moved  [consulted VALID; offline UNRESOLVED]
+  PASS  E6.pq    witnesses 1+3 (dead carrier holds one seat): fork refused offline, and genuine A stays GENUINE offline  [walk(fork): commit-proof; genuine offline: GENUINE]
+  >> TARGET T-carrier.pq: ANSWERED -- v0.1's fork needs a quorum of forged receipts. With k of the four witnesses on a carrier that dies: k >= 3, the fork walks offline and only a consulted witness or a verifier that has retired the carrier stops it; k = 2, the fork cannot be made, and offline acceptance pauses; k <= 1, nothing changes.
+  PASS  E7.pq    an old snapshot: BEHIND when witnesses are consulted; offline it is GENUINE with freshness unknown  [consulted BEHIND; offline GENUINE]
+  >> TARGET T-latest.pq: ANSWERED -- 'Is this THE lineage?' -- yes offline, by quorum intersection (GENUINE). 'Is this the latest?' -- only a consulted witness can say (VALID / BEHIND). v0.1 could answer neither.
+  PASS  E8.pq    2+2 plus one witness turned: REPRODUCED, the fork reaches three receipts and walks offline  [two forged + one false = quorum]
+  PASS  E9.pq    ...retiring the carrier refuses it offline; consulted, three honest ledgers outvote the liar: INVALID  [retired: tip-not-sealed; audit: INVALID]
+  >> TARGET T-budget.pq: OPEN -- Seats on a dead carrier spend the fault budget. Four witnesses tolerate one fault; two seats on a dead carrier plus one false witness is three. Until the witnesses are moved (witness_change), offline verdicts need the verifier's own list of retired carriers.
+  PASS  E10.pq   the TRUE authority signs a second, different entry at a position already recorded: no witness will record it  [walk: commit-proof@5; 4 of 4 witnesses refuse (token-unbound)]
+  >> TARGET T-single.pq: SUPPORTED -- Single-intent commit: not even the authority can make two histories. v0.1 had nothing to stop it.
+
+[F] Governance (Reykjavik v0.7 s3.3 and s3.5), live
+  PASS  F1.pq    long silence: three witnesses attest it, the designated successor takes up, and the lineage goes on  [take-up ACCEPT on 3 attestations; next generation ACCEPT; audit VALID]
+  PASS  F2.pq    the successor cannot declare the silence itself: with no attestations, or two, it is refused  [0 attestations: succession-basis; 2 attestations: succession-basis]
+  PASS  F3.pq    the orphan: authority silent, no successor designated. Nobody can take up, and the system says so  [take-up: succession-undesignated; status: GOVERNANCE UNAVAILABLE; record intact]
+  PASS  F4.pq    organism plus all four witnesses cannot manufacture an authority  [succession-undesignated@1]
+  >> TARGET T-orphan.pq: AS SPECIFIED -- Reykjavik s3.5's deliberate liveness limit holds: where no succession path was authorized, new authority cannot be made. A lineage that must outlive its authority has to be given an heir while the authority can still speak.
+  PASS  F5.pq    a compromised key: three witnesses revoke it, its signature stops working, the designated successor takes up  [revoke ACCEPT; old key: authority-vacant; successor ACCEPT; next generation ACCEPT]
+  PASS  F6.pq    the emergency path only reduces: witnesses cannot restore, designate a successor, or change themselves  [unfreeze, designation, witness change: all token-type]
+  PASS  F7.pq    freeze by the witnesses suspends development; only the authority's ordinary path restores it  [freeze ACCEPT; while frozen: frozen; unfreeze ACCEPT; after: ACCEPT]
+  PASS  F8.pq    witness change: a new witness replays the whole lineage from its birth before it is seated; the old quorum records the change  [joined True; a spoiled copy refused (token-unbound); change ACCEPT; next entry signed by w2, w3, w4, w5; audit VALID]
+  PASS  F8b.pq   moving ONE seat off the dying carrier re-seals the whole history: offline, with that carrier retired, UNRESOLVED becomes GENUINE  [before the change: UNRESOLVED; one entry after it: GENUINE]
+  >> TARGET T-reseal.pq: PROPOSAL -- A checkpoint names its parent (Humble Seed), so a quorum on the tip seals every entry before it. Migrating witnesses before a carrier dies re-seals the past with no re-signing of old entries. It is new, it is what a lineage needs to outlive a carrier, and it wants attack.
+  PASS  F9.pq    after the change, the witness that left no longer counts toward a quorum  [commit-proof@3]
+  PASS  F10.pq   STATED, NOT HIDDEN: three witnesses and the designated successor can together replace an authority that is alive and objecting  [revoke by quorum, then take-up by silence: both accepted]
+  >> TARGET T-trust.pq: TRUST STATEMENT -- v0.2 does not protect an authority from the people it named. It chose its successor and its witnesses; three of four witnesses plus that successor can depose it. Witnesses alone cannot: they can only reduce (F6).
+
+[G] Second verifier (no shared code) re-verifies every lineage above
+  PASS  GV.pq    both verifiers agree on verdict and on the refusing entry  [59/59 lineages]
+
+[H] Single-value tamper sweep (change any ONE value anywhere; nothing may be accepted)
+  PASS  H-A.pq   lineage A: every single-value tamper is refused by both verifiers  [175/175 reference, 175/175 second]
+  PASS  H-B.pq   lineage B: every single-value tamper is refused by both verifiers  [89/89 reference, 89/89 second]
+
+==============================================================================
+RUN with era-2 carrier = ed448
+==============================================================================
+
+[A] Reference lineages  (authorities: ed25519 -> ed448; witnesses: ed25519, ed25519, ed448, ed448)
+  PASS  A1.ed    lineage A walks from genesis to tip, every entry carrying a witness quorum  [walk -> True, ok]
+  PASS  A2.ed    lineage B walks, including into donor A at the transfer  [walk -> True, ok]
+  PASS  A3.ed    development and governance are both in the record  [7 + 3 entries: forgiveness, mutation, succession, succession_constitution, transfer_in, transfer_out]
+  PASS  A4.ed    A crosses a carrier boundary; the incoming authority signed its own acceptance  [ed25519 ed25519 ed448 ed448 ed448 ed448 ed448]
+  PASS  A5.ed    audit (identity pinned outside, then walk, then witness): both lineages VALID  [A VALID, B VALID]
+  PASS  A6.ed    walk and kernel computed the same checkpoint hash at every record, on every node  [136 agreements, 0 disagreements; 4 receipts on each of 10 entries]
+  PASS  A7.ed    every development entry went through dwelling; dwelling is empty afterwards
+
+[B] Live gate, dwelling medium, commit ledger
+  PASS  B1.ed    no token: the proposal dwells; nothing is written  [('DWELL', 'token-missing')]
+  PASS  B2.ed    valid token but no open window: refused  [('REJECT', 'window')]
+  PASS  B3.ed    the organism cannot open its own window  [opened=False]
+  PASS  B4.ed    token issued for a different proposal: refused  [('REJECT', 'token-unbound')]
+  PASS  B5.ed    token issued by the organism itself: refused  [('REJECT', 'token-not-external')]
+  PASS  B6.ed    a proposal that never dwelt cannot be submitted  [('REJECT', 'not-dwelt')]
+  PASS  B7.ed    pure counter, properly authorized: refused  [('REJECT', 'terrain')]
+  PASS  B8.ed    development cannot go round dwelling and window; governance cannot be dressed as a proposal  [not-governance, not-development]
+  PASS  B9.ed    a witness runs the constitution before it records: the organism cannot make one record an unauthorized entry  [4 of 4 refuse: token-not-external]
+  PASS  B10.ed   two witnesses down: no quorum, nothing written, and no witness recorded anything  [('REJECT', 'quorum:down')]
+  PASS  B11.ed   one witness down: three record and sign; the entry is written  [('ACCEPT', 'ok')]
+  PASS  B12.ed   the kernel's own rule fires: a replayed birth, a skipped sequence and a forked parent are all refused  [Non-successor checkpoint; Non-successor checkpoint; Forked parent]
+  PASS  B13.ed   a window is spent by one crossing: the same token is refused, then accepted under a new window  [window then ok]
+  PASS  B13b.ed  the witness that was away followed the entry it missed, proof and all, before signing the next: four receipts, one head  [4 receipts; 1 distinct head among 4 ledgers]
+  PASS  B14.ed   the emergency path needs each witness's own operator: without them, no witness signs  [('REJECT', 'quorum:no-operator-approval')]
+  PASS  B15.ed   dwelling is a separate medium; the organism object holds its own key and nothing else
+
+[C] Negative controls (walk must refuse, for the stated reason, at the stated entry)
+  PASS  N1.ed    entry with no token  [expected token-missing@1; got token-missing@1]
+  PASS  N2.ed    token issued by the organism's own key  [expected token-not-external@1; got token-not-external@1]
+  PASS  N3.ed    a genuine token replayed at another position  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4.ed    proposal altered after authorization  [expected token-unbound@1; got token-unbound@1]
+  PASS  N4b.ed   proposal altered and the token's binding rewritten to match  [expected token-signature@1; got token-signature@1]
+  PASS  N5.ed    token from an authority that is not this lineage's  [expected token-key@1; got token-key@1]
+  PASS  N6.ed    the outgoing authority signing after it handed over  [expected token-key@4; got token-key@4]
+  PASS  N7.ed    pure counter, signed by the true authority and carrying four receipts  [expected terrain@2; got terrain@2]
+  PASS  N8.ed    biography hash altered at the tip  [expected biography-hash@6; got biography-hash@6]
+  PASS  N9.ed    an entry erased from history  [expected token-unbound@1; got token-unbound@1]
+  PASS  N10.ed   two entries reordered  [expected token-unbound@0; got token-unbound@0]
+  PASS  N13.ed   lineage founded by the organism itself  [expected role-overlap; got role-overlap]
+  PASS  N14.ed   genesis authorization that does not verify  [expected genesis-authorization; got genesis-authorization]
+  PASS  N15.ed   genesis altered under a genuine authorization  [expected genesis-authorization; got genesis-authorization]
+  PASS  N16.ed   transfer-in with the donor lineage not available  [expected transfer-donor-missing@1; got transfer-donor-missing@1]
+  PASS  N17.ed   transfer-in pointing at a donor entry that is not a transfer to it  [expected transfer-cross-hash@1; got transfer-cross-hash@1]
+  PASS  N18.ed   transfer-in whose donor lineage does not verify  [expected transfer-donor-invalid@1; got transfer-donor-invalid@1]
+  PASS  N19.ed   coordinates of the tip rewritten by the ledger-holder  [expected token-unbound@6; got token-unbound@6]
+  PASS  N20.ed   token's key name rewritten  [expected token-key@1; got token-key@1]
+  PASS  N21.ed   entry replayed into a twin lineage (same authority, organism and witnesses)  [expected token-unbound@0; got token-unbound@0]
+  PASS  W1.ed    entry carrying only two receipts  [expected commit-proof@4; got commit-proof@4]
+  PASS  W2.ed    a receipt from a node that is not a witness of this lineage  [expected commit-proof@4; got commit-proof@4]
+  PASS  W3.ed    the same witness counted twice to reach three  [expected commit-proof@4; got commit-proof@4]
+  PASS  W4.ed    receipts replayed from another entry  [expected commit-proof@1; got commit-proof@1]
+  PASS  W5.ed    four receipts listed, one of them false  [expected commit-proof@4; got commit-proof@4]
+  PASS  W6.ed    genesis seating the organism as a witness  [expected role-overlap; got role-overlap]
+  PASS  W7.ed    genesis seating the authority as one of its own witnesses  [expected role-overlap; got role-overlap]
+  PASS  W8.ed    genesis with three witnesses  [expected malformed; got malformed]
+  PASS  W9.ed    genesis with a witness on a carrier this verifier cannot check  [expected carrier-unknown; got carrier-unknown]
+  PASS  G1.ed    all four witnesses together try to write a mutation without the authority  [expected token-type@2; got token-type@2]
+  PASS  G2.ed    succession signed by the outgoing authority alone; the successor never accepted  [expected token-type@2; got token-type@2]
+  PASS  G3.ed    the true authority hands over to a key it never designated  [expected succession-undesignated@2; got succession-undesignated@2]
+  PASS  G4.ed    designated successor named, but someone else signed the acceptance  [expected token-signature@2; got token-signature@2]
+  PASS  G5.ed    successor takes up by silence with only two witnesses attesting  [expected succession-basis@2; got succession-basis@2]
+  PASS  G6.ed    handoff signed by someone who is not the authority  [expected succession-basis@2; got succession-basis@2]
+  PASS  G7.ed    authority designates the organism as its successor  [expected role-overlap@7; got role-overlap@7]
+  PASS  G8.ed    authority designates one of the witnesses as its successor  [expected role-overlap@7; got role-overlap@7]
+  PASS  G9.ed    witness change that seats the organism  [expected role-overlap@7; got role-overlap@7]
+  PASS  G10.ed   witness change to a carrier this verifier cannot check  [expected carrier-unknown@7; got carrier-unknown@7]
+  PASS  G11.ed   revocation aimed at a key that is not the authority in force  [expected revoke-target@7; got revoke-target@7]
+  PASS  G12.ed   a revoked authority signs anyway  [expected authority-vacant@8; got authority-vacant@8]
+  PASS  G13.ed   development on a frozen lineage, signed by the true authority  [expected frozen@8; got frozen@8]
+  PASS  G14.ed   unfreeze on a lineage that is not frozen  [expected freeze-state@7; got freeze-state@7]
+  PASS  G15.ed   a governance entry that also moves the organism's position  [expected governance-moved@7; got governance-moved@7]
+  PASS  G16.ed   two witnesses try to revoke the authority  [expected commit-proof@7; got commit-proof@7]
+  PASS  G17.ed   an authority names itself heir, is revoked, and comes back by 'silence' with three witnesses helping  [expected succession-revoked@4; got succession-revoked@4]
+
+[D] Mutation lane (switch one check off in a copy of the walk; its attack must flip)
+  PASS  D1.ed    [genesis roles] off -> 'lineage founded by the organism itself' is ACCEPTED  [canon: refused role-overlap; mutant: accepted]
+  PASS  D2.ed    [genesis signature] off -> 'genesis authorization that does not verify' is ACCEPTED  [canon: refused genesis-authorization; mutant: accepted]
+  PASS  D3.ed    [genesis carriers] off -> 'genesis with a witness on a carrier this verifier cannot check' is ACCEPTED  [canon: refused carrier-unknown; mutant: accepted]
+  PASS  D4.ed    [frozen] off -> 'development on a frozen lineage, signed by the true authority' is ACCEPTED  [canon: refused frozen; mutant: accepted]
+  PASS  D5.ed    [who may authorize what] off -> 'all four witnesses together try to write a mutation without the authority' is ACCEPTED  [canon: refused token-type; mutant: accepted]
+  PASS  D6.ed    [v0.1 4.2 binds] off -> 'replayed token at the tip' is ACCEPTED  [canon: refused token-unbound; mutant: accepted]
+  PASS  D7.ed    [v0.1 4.3 key in force] off -> 'token's key name rewritten at the tip' is ACCEPTED  [canon: refused token-key; mutant: accepted]
+  PASS  D8.ed    [v0.1 4.3 signature] off -> 'altered proposal + rewritten binding at the tip' is ACCEPTED  [canon: refused token-signature; mutant: accepted]
+  PASS  D9.ed    [v0.1 4.4 terrain] off -> 'pure counter, signed by the true authority and carrying four receipts' is ACCEPTED  [canon: refused terrain; mutant: accepted]
+  PASS  D10.ed   [v0.1 4.5 biography] off -> 'biography hash altered at the tip, receipts re-signed to match' is ACCEPTED  [canon: refused biography-hash; mutant: accepted]
+  PASS  D11.ed   [successor designated] off -> 'the true authority hands over to a key it never designated' is ACCEPTED  [canon: refused succession-undesignated; mutant: accepted]
+  PASS  D12.ed   [revoked key cannot return] off -> 'an authority names itself heir, is revoked, and comes back by 'silence' with three witnesses helping' is ACCEPTED  [canon: refused succession-revoked; mutant: accepted]
+  PASS  D13.ed   [successor accepts] off -> 'designated successor named, but someone else signed the acceptance' is ACCEPTED  [canon: refused token-signature; mutant: accepted]
+  PASS  D14.ed   [succession basis] off -> 'handoff signed by someone who is not the authority' is ACCEPTED  [canon: refused succession-basis; mutant: accepted]
+  PASS  D15.ed   [governance does not move] off -> 'a governance entry that also moves the organism's position' is ACCEPTED  [canon: refused governance-moved; mutant: accepted]
+  PASS  D16.ed   [roles at designation] off -> 'authority designates the organism as its successor' is ACCEPTED  [canon: refused role-overlap; mutant: accepted]
+  PASS  D17.ed   [roles at witness change] off -> 'witness change that seats the organism' is ACCEPTED  [canon: refused role-overlap; mutant: accepted]
+  PASS  D18.ed   [revoke target] off -> 'revocation aimed at a key that is not the authority in force' is ACCEPTED  [canon: refused revoke-target; mutant: accepted]
+  PASS  D19.ed   [unfreeze only when frozen] off -> 'unfreeze on a lineage that is not frozen' is ACCEPTED  [canon: refused freeze-state; mutant: accepted]
+  PASS  D20.ed   [commit proof] off -> 'entry carrying only two receipts' is ACCEPTED  [canon: refused commit-proof; mutant: accepted]
+  PASS  D21.ed   [receipt from a distinct witness] off -> 'the same witness counted twice to reach three' is ACCEPTED  [canon: refused commit-proof; mutant: accepted]
+  PASS  D22.ed   [receipt signature] off -> 'receipts replayed from another entry' is ACCEPTED  [canon: refused commit-proof; mutant: accepted]
+  PASS  D23.ed   [transfer walks into donor] off -> 'transfer-in with the donor lineage not available' is ACCEPTED  [canon: refused transfer-donor-missing; mutant: accepted]
+  PASS  D24.ed   [v0.1 4.1 is_external] off alone -> self-issued token still refused (by the key-in-force line)  [token-key@1]
+
+[E] The v0.1 findings, run again under v0.2
+  PASS  E1.ed    witnesses 4+0 (whole quorum on the dead carrier): REPRODUCED, the fork still walks offline  [walk(fork) = True]
+  PASS  E2.ed    ...a verifier that has retired the carrier refuses it, and a consulted witness calls it INVALID  [retired: tip-not-sealed; audit: INVALID, off-witness]
+  PASS  E3.ed    ...genuine A: VALID when witnesses are consulted; offline with the carrier retired it is held UNRESOLVED  [consulted VALID; offline UNRESOLVED]
+  PASS  E4.ed    witnesses 2+2 (no carrier holds a quorum): the fork is refused by the walk alone, offline  [walk(fork): commit-proof@0; 2 forged receipts < 3]
+  PASS  E5.ed    ...genuine A: VALID when consulted; offline with the carrier retired, UNRESOLVED until witnesses are asked or moved  [consulted VALID; offline UNRESOLVED]
+  PASS  E6.ed    witnesses 1+3 (dead carrier holds one seat): fork refused offline, and genuine A stays GENUINE offline  [walk(fork): commit-proof; genuine offline: GENUINE]
+  >> TARGET T-carrier.ed: ANSWERED -- v0.1's fork needs a quorum of forged receipts. With k of the four witnesses on a carrier that dies: k >= 3, the fork walks offline and only a consulted witness or a verifier that has retired the carrier stops it; k = 2, the fork cannot be made, and offline acceptance pauses; k <= 1, nothing changes.
+  PASS  E7.ed    an old snapshot: BEHIND when witnesses are consulted; offline it is GENUINE with freshness unknown  [consulted BEHIND; offline GENUINE]
+  >> TARGET T-latest.ed: ANSWERED -- 'Is this THE lineage?' -- yes offline, by quorum intersection (GENUINE). 'Is this the latest?' -- only a consulted witness can say (VALID / BEHIND). v0.1 could answer neither.
+  PASS  E8.ed    2+2 plus one witness turned: REPRODUCED, the fork reaches three receipts and walks offline  [two forged + one false = quorum]
+  PASS  E9.ed    ...retiring the carrier refuses it offline; consulted, three honest ledgers outvote the liar: INVALID  [retired: tip-not-sealed; audit: INVALID]
+  >> TARGET T-budget.ed: OPEN -- Seats on a dead carrier spend the fault budget. Four witnesses tolerate one fault; two seats on a dead carrier plus one false witness is three. Until the witnesses are moved (witness_change), offline verdicts need the verifier's own list of retired carriers.
+  PASS  E10.ed   the TRUE authority signs a second, different entry at a position already recorded: no witness will record it  [walk: commit-proof@5; 4 of 4 witnesses refuse (token-unbound)]
+  >> TARGET T-single.ed: SUPPORTED -- Single-intent commit: not even the authority can make two histories. v0.1 had nothing to stop it.
+
+[F] Governance (Reykjavik v0.7 s3.3 and s3.5), live
+  PASS  F1.ed    long silence: three witnesses attest it, the designated successor takes up, and the lineage goes on  [take-up ACCEPT on 3 attestations; next generation ACCEPT; audit VALID]
+  PASS  F2.ed    the successor cannot declare the silence itself: with no attestations, or two, it is refused  [0 attestations: succession-basis; 2 attestations: succession-basis]
+  PASS  F3.ed    the orphan: authority silent, no successor designated. Nobody can take up, and the system says so  [take-up: succession-undesignated; status: GOVERNANCE UNAVAILABLE; record intact]
+  PASS  F4.ed    organism plus all four witnesses cannot manufacture an authority  [succession-undesignated@1]
+  >> TARGET T-orphan.ed: AS SPECIFIED -- Reykjavik s3.5's deliberate liveness limit holds: where no succession path was authorized, new authority cannot be made. A lineage that must outlive its authority has to be given an heir while the authority can still speak.
+  PASS  F5.ed    a compromised key: three witnesses revoke it, its signature stops working, the designated successor takes up  [revoke ACCEPT; old key: authority-vacant; successor ACCEPT; next generation ACCEPT]
+  PASS  F6.ed    the emergency path only reduces: witnesses cannot restore, designate a successor, or change themselves  [unfreeze, designation, witness change: all token-type]
+  PASS  F7.ed    freeze by the witnesses suspends development; only the authority's ordinary path restores it  [freeze ACCEPT; while frozen: frozen; unfreeze ACCEPT; after: ACCEPT]
+  PASS  F8.ed    witness change: a new witness replays the whole lineage from its birth before it is seated; the old quorum records the change  [joined True; a spoiled copy refused (token-unbound); change ACCEPT; next entry signed by w2, w3, w4, w5; audit VALID]
+  PASS  F8b.ed   moving ONE seat off the dying carrier re-seals the whole history: offline, with that carrier retired, UNRESOLVED becomes GENUINE  [before the change: UNRESOLVED; one entry after it: GENUINE]
+  >> TARGET T-reseal.ed: PROPOSAL -- A checkpoint names its parent (Humble Seed), so a quorum on the tip seals every entry before it. Migrating witnesses before a carrier dies re-seals the past with no re-signing of old entries. It is new, it is what a lineage needs to outlive a carrier, and it wants attack.
+  PASS  F9.ed    after the change, the witness that left no longer counts toward a quorum  [commit-proof@3]
+  PASS  F10.ed   STATED, NOT HIDDEN: three witnesses and the designated successor can together replace an authority that is alive and objecting  [revoke by quorum, then take-up by silence: both accepted]
+  >> TARGET T-trust.ed: TRUST STATEMENT -- v0.2 does not protect an authority from the people it named. It chose its successor and its witnesses; three of four witnesses plus that successor can depose it. Witnesses alone cannot: they can only reduce (F6).
+
+[G] Second verifier (no shared code) re-verifies every lineage above
+  PASS  GV.ed    both verifiers agree on verdict and on the refusing entry  [59/59 lineages]
+
+[H] Single-value tamper sweep (change any ONE value anywhere; nothing may be accepted)
+  PASS  H-A.ed   lineage A: every single-value tamper is refused by both verifiers  [175/175 reference, 175/175 second]
+  PASS  H-B.ed   lineage B: every single-value tamper is refused by both verifiers  [89/89 reference, 89/89 second]
+
+==============================================================================
+
+[V] Shipped blind vectors against the private answer key
+  PASS  V1       reference walk reproduces the answer key on the shipped vectors  [36/36; key holds 10 valid, 26 invalid]
+  PASS  V2       second verifier reproduces the answer key on the shipped vectors  [36/36]
+  PASS  V3       the blind vector file carries no verdicts
+
+==============================================================================
+SUMMARY
+==============================================================================
+HARNESS: 243/243 checks behaved as predicted
+TARGET (what the run says about the claims):
+  ANSWERED        T-carrier  v0.1's fork needs a quorum of forged receipts. With k of the four witnesses on a carrier that dies: k >= 3, the fork walks offline and only a consulted witness or a verifier that has retired the carrier stops it; k = 2, the fork cannot be made, and offline acceptance pauses; k <= 1, nothing changes.
+  ANSWERED        T-latest   'Is this THE lineage?' -- yes offline, by quorum intersection (GENUINE). 'Is this the latest?' -- only a consulted witness can say (VALID / BEHIND). v0.1 could answer neither.
+  OPEN            T-budget   Seats on a dead carrier spend the fault budget. Four witnesses tolerate one fault; two seats on a dead carrier plus one false witness is three. Until the witnesses are moved (witness_change), offline verdicts need the verifier's own list of retired carriers.
+  SUPPORTED       T-single   Single-intent commit: not even the authority can make two histories. v0.1 had nothing to stop it.
+  AS SPECIFIED    T-orphan   Reykjavik s3.5's deliberate liveness limit holds: where no succession path was authorized, new authority cannot be made. A lineage that must outlive its authority has to be given an heir while the authority can still speak.
+  PROPOSAL        T-reseal   A checkpoint names its parent (Humble Seed), so a quorum on the tip seals every entry before it. Migrating witnesses before a carrier dies re-seals the past with no re-signing of old entries. It is new, it is what a lineage needs to outlive a carrier, and it wants attack.
+  TRUST STATEMENT T-trust    v0.2 does not protect an authority from the people it named. It chose its successor and its witnesses; three of four witnesses plus that successor can depose it. Witnesses alone cannot: they can only reduce (F6).
+
+Not built: standing grants (Reykjavik s3.4); quarantine and disputed-deposit marks (s3.3); a real consensus protocol; the terrain reader; a grace token; a closed schema for what may cross in a transfer; hash-function succession.
+Not exercised: any real break of any carrier; hardware or ceremonial custody; four truly independent institutions; time.

@@ -1,0 +1,14 @@
+Two source-review points from ChatGPT, built. live carrier: ed448
+
+[P1] A crossing that NO fellow witnessed still decides what its Keeper's old receipts are worth
+  k1's line: holds together through 2 events; in force through 1
+  genuine lineage, reader without that event: walks
+  genuine lineage, reader holding that event: REFUSED (commit-proof@0)
+  The crossing is not in force, so k1's new key signs nothing that counts. Its old signatures stop counting all the same.
+
+[P2] A Keeper takes up authority in a DONOR lineage, and a recipient's walk accepts the delivery it authorizes
+  the donor on its own, read by the v0.3 walk: REFUSED (keeper-may-not-authorize)
+  the donor as the v0.2 walk sees it (a Keeper is now its authority and signed a delivery): walks
+  the recipient's gate and four Keepers take the delivery in: ACCEPT (ok)
+  the recipient, read by the v0.3 walk: walks
+  'A Keeper witnesses and does nothing else' holds for the lineage being read, and not for a lineage it takes a delivery from.

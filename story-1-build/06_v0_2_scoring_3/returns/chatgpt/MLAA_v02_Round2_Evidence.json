@@ -1,0 +1,220 @@
+{
+  "source": "Read-only inspection of the supplied vectors and enumeration of four abstract seats. No new lineage or signature generated.",
+  "quorum_size": 3,
+  "seat_count": 4,
+  "exact_quorums": 4,
+  "distinct_quorum_pairs": 6,
+  "intersection_sizes": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "retirement_bounds": [
+    {
+      "retired_seats": 0,
+      "surviving_seats": 4,
+      "min_survivors_in_an_existing_three_receipt_certificate": 3,
+      "max_survivors_in_an_existing_three_receipt_certificate": 3,
+      "survivors_if_all_four_signed": 4
+    },
+    {
+      "retired_seats": 1,
+      "surviving_seats": 3,
+      "min_survivors_in_an_existing_three_receipt_certificate": 2,
+      "max_survivors_in_an_existing_three_receipt_certificate": 3,
+      "survivors_if_all_four_signed": 3
+    },
+    {
+      "retired_seats": 2,
+      "surviving_seats": 2,
+      "min_survivors_in_an_existing_three_receipt_certificate": 1,
+      "max_survivors_in_an_existing_three_receipt_certificate": 2,
+      "survivors_if_all_four_signed": 2
+    },
+    {
+      "retired_seats": 3,
+      "surviving_seats": 1,
+      "min_survivors_in_an_existing_three_receipt_certificate": 0,
+      "max_survivors_in_an_existing_three_receipt_certificate": 1,
+      "survivors_if_all_four_signed": 1
+    },
+    {
+      "retired_seats": 4,
+      "surviving_seats": 0,
+      "min_survivors_in_an_existing_three_receipt_certificate": 0,
+      "max_survivors_in_an_existing_three_receipt_certificate": 0,
+      "survivors_if_all_four_signed": 0
+    }
+  ],
+  "same_signed_history_policy_pairs": [
+    {
+      "case": "c12",
+      "entries": 3,
+      "last_receipts": 4,
+      "carriers_other_than_ed25519": 3,
+      "policy_in_file": []
+    },
+    {
+      "case": "c30",
+      "entries": 3,
+      "last_receipts": 4,
+      "carriers_other_than_ed25519": 3,
+      "policy_in_file": [
+        "ed25519"
+      ]
+    },
+    {
+      "case": "c16",
+      "entries": 5,
+      "last_receipts": 4,
+      "carriers_other_than_ed25519": 0,
+      "policy_in_file": []
+    },
+    {
+      "case": "c19",
+      "entries": 5,
+      "last_receipts": 4,
+      "carriers_other_than_ed25519": 0,
+      "policy_in_file": [
+        "ed25519"
+      ]
+    },
+    {
+      "case": "c31",
+      "entries": 7,
+      "last_receipts": 4,
+      "carriers_other_than_ed25519": 2,
+      "policy_in_file": []
+    },
+    {
+      "case": "c34",
+      "entries": 7,
+      "last_receipts": 4,
+      "carriers_other_than_ed25519": 2,
+      "policy_in_file": [
+        "ed25519"
+      ]
+    }
+  ],
+  "c03_is_full_three_entry_prefix_of_c31": true,
+  "c16_c26": {
+    "same_signed_genesis": true,
+    "different_first_biography_hashes": true,
+    "first_commit_receipt_counts": [
+      4,
+      4
+    ],
+    "first_commit_seat_intersection": 4
+  },
+  "example_governance": {
+    "c07": [
+      {
+        "index": 2,
+        "kind": "succession",
+        "token_type": "successor",
+        "basis": "handoff",
+        "receipt_count": 4
+      },
+      {
+        "index": 3,
+        "kind": "succession_constitution",
+        "token_type": "authority",
+        "basis": null,
+        "receipt_count": 4
+      }
+    ],
+    "c10": [
+      {
+        "index": 1,
+        "kind": "revoke",
+        "token_type": "emergency",
+        "basis": null,
+        "receipt_count": 3
+      },
+      {
+        "index": 2,
+        "kind": "succession",
+        "token_type": "successor",
+        "basis": "silence",
+        "receipt_count": 4
+      }
+    ],
+    "c12": [
+      {
+        "index": 1,
+        "kind": "witness_change",
+        "token_type": "authority",
+        "basis": null,
+        "receipt_count": 4
+      }
+    ],
+    "c15": [
+      {
+        "index": 1,
+        "kind": "succession",
+        "token_type": "successor",
+        "basis": "silence",
+        "receipt_count": 4
+      }
+    ],
+    "c16": [
+      {
+        "index": 1,
+        "kind": "succession_constitution",
+        "token_type": "authority",
+        "basis": null,
+        "receipt_count": 4
+      },
+      {
+        "index": 2,
+        "kind": "succession",
+        "token_type": "successor",
+        "basis": "handoff",
+        "receipt_count": 4
+      }
+    ],
+    "c25": [
+      {
+        "index": 1,
+        "kind": "transfer_in",
+        "token_type": "authority",
+        "basis": null,
+        "receipt_count": 4
+      }
+    ],
+    "c30": [
+      {
+        "index": 1,
+        "kind": "witness_change",
+        "token_type": "authority",
+        "basis": null,
+        "receipt_count": 4
+      }
+    ]
+  },
+  "starting_key_carriers": [
+    "ed25519"
+  ],
+  "signature_carriers_named_in_rosters": [
+    "ed25519",
+    "ed448",
+    "ml-dsa-65"
+  ],
+  "c07_indices_2_and_3": {
+    "kinds": [
+      "succession",
+      "succession_constitution"
+    ],
+    "same_sdkp_position": true,
+    "different_biography_hashes": true
+  },
+  "number_of_empty_outer_lineages_in_blind_set": 1,
+  "c25_import_fields": [
+    "donor_biography_hash",
+    "from",
+    "segment_hash"
+  ]
+}

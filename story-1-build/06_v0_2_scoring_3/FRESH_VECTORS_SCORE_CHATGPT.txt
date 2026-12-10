@@ -1,0 +1,4 @@
+cases in key: 36; cases returned: 36
+verdict matches the key           : 36/36
+verdict AND refusing entry match  : 36/36
+fresh vectors sha256: 5939dc2b4095257b06a41a7726518c492b8dbccf27ccf0636249bf2679956471

@@ -1,0 +1,6 @@
+battery output sha256 (ed448): b3180bb17c50ce24864b369ed1bffa8a3948bb2d20473c9340a4a06bebb081f6
+battery output sha256 (ml-dsa-65): 559460c6c842fbc77f8b2b94a99e1caa6829a9a21da62b310c8c22718bbac4ea
+battery output sha256: c3a128d3fff8dff411c1ac6018aa80b4e36a4d72b08a99003f1c951335ef5760
+schedules output sha256 (ed448): 5d44a693c402dc5b93436790285266428d291c45ecea5b14a5fa6df19063b3ec
+schedules output sha256 (ml-dsa-65): 4f19405e565e13bff90efcaf17329ffb6b1eca7c1ade20b859f96f91c1af900b
+schedules output sha256: ec6d86c307a5add0fff2dd709eee2f85bcd7ea441a795054c7a6461a9adc05fd

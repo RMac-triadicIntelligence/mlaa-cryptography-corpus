@@ -1,0 +1,10 @@
+expected battery output sha256 (builder, Python 3.13.18): e1b8199879e5bb9938f245327a76e6afcdeae021e599e4f619d34833ab570ca9
+returned out.txt sha256                                 : e1b8199879e5bb9938f245327a76e6afcdeae021e599e4f619d34833ab570ca9
+returned environment                                    : Python 3.10.21, cryptography 50.0.1, ML-DSA-65 available: yes
+harness line in returned out.txt                        : HARNESS: 240/240 checks behaved as predicted
+unpacked source identical to the v0.2 package           : mlaa2_battery.py
+unpacked source identical to the v0.2 package           : mlaa2_live.py
+unpacked source identical to the v0.2 package           : mlaa2_reference.py
+unpacked source identical to the v0.2 package           : mlaa2_verify_independent.py
+unpacked source identical to the v0.2 package           : mlaa2_walk.py
+unpacked source identical to the v0.2 package           : kernel/humble_seed_v0_7_1.py

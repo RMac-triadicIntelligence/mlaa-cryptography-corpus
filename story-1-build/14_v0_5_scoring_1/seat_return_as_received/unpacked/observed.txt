@@ -1,0 +1,68 @@
+MLAA v0.5 second-seat check
+Python 3.12.16, cryptography 50.0.0
+One-file SHA-256: 6d8551ccd8c01d7ca7849e8b0f5ca96d837d8f3e0abd9fb1cdd7417c8db7cb1f
+Predictions in file: 40
+Preregistration SHA-256: aabac280ea658ffe94d15385819a97551b98b481eaaae2cd4df85d1e746c3334 (matches bundled seal: True)
+
+Builder controls C1-C4 (the supplied controls use Ed25519)
+[C] Controls
+  C1   as predicted  predicted HOLDS        got HOLDS        a lineage kept by four holders that never sign grows, and a reader who can ask all four reads it WITNESSED
+       three entries; a reader who asks all four: WITNESSED (corresponds 4)
+  C2   as predicted  predicted HOLDS        got HOLDS        the carried copy has no witness statement anywhere in it; the frozen v0.2 walk (which wants receipts) refuses it; the v0.5 walk says WELL-FORMED and nothing more
+       no entry carries anything from a witness: True; frozen v0.2 walk: malformed@0; v0.5 walk: walks; a reader with no one to ask: WELL-FORMED
+  C3   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of the carried lineage: INVALID on the walk or QUARANTINE when asked; none reads WITNESSED
+       64 tampers: INVALID 64
+  C4   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of one holder's journal fails that holder's own link check
+       78 of 78 tampers of k1's journal fail its own link check; untampered it passes: True
+
+
+Authority ed448, tilt alpha
+  [2, 2, 0, 0]: ACCEPT (ok), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 0
+  [3, 2, 0, 0]: REJECT (terrain), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 1
+  [3, 3, 0, 0]: ACCEPT (ok), dust per holder [2, 2, 2, 2], trails [2, 2, 2, 2], dwelling count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 1
+  Reader, missing entries field: INVALID (malformed), journal count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 2
+  Reader access controls: 32/32 match (16 holder subsets x 2 copies)
+  Gate, journal integrity, and reader verdict controls: PASS
+  Any holder gained dust for the gate-refused proposal: False
+  A reader journal entry for each of the three calls: False
+
+Authority ed448, tilt beta
+  [2, 2, 0, 0]: ACCEPT (ok), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 0
+  [3, 2, 0, 0]: REJECT (terrain), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 1
+  [3, 3, 0, 0]: ACCEPT (ok), dust per holder [2, 2, 2, 2], trails [2, 2, 2, 2], dwelling count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 1
+  Reader, missing entries field: INVALID (malformed), journal count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 2
+  Reader access controls: 32/32 match (16 holder subsets x 2 copies)
+  Gate, journal integrity, and reader verdict controls: PASS
+  Any holder gained dust for the gate-refused proposal: False
+  A reader journal entry for each of the three calls: False
+
+Authority ml-dsa-65, tilt alpha
+  [2, 2, 0, 0]: ACCEPT (ok), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 0
+  [3, 2, 0, 0]: REJECT (terrain), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 1
+  [3, 3, 0, 0]: ACCEPT (ok), dust per holder [2, 2, 2, 2], trails [2, 2, 2, 2], dwelling count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 1
+  Reader, missing entries field: INVALID (malformed), journal count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 2
+  Reader access controls: 32/32 match (16 holder subsets x 2 copies)
+  Gate, journal integrity, and reader verdict controls: PASS
+  Any holder gained dust for the gate-refused proposal: False
+  A reader journal entry for each of the three calls: False
+
+Authority ml-dsa-65, tilt beta
+  [2, 2, 0, 0]: ACCEPT (ok), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 0
+  [3, 2, 0, 0]: REJECT (terrain), dust per holder [1, 1, 1, 1], trails [1, 1, 1, 1], dwelling count 1
+  [3, 3, 0, 0]: ACCEPT (ok), dust per holder [2, 2, 2, 2], trails [2, 2, 2, 2], dwelling count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 1
+  Reader, missing entries field: INVALID (malformed), journal count 1
+  Reader, complete: WITNESSED (corresponds 4), journal count 2
+  Reader access controls: 32/32 match (16 holder subsets x 2 copies)
+  Gate, journal integrity, and reader verdict controls: PASS
+  Any holder gained dust for the gate-refused proposal: False
+  A reader journal entry for each of the three calls: False
+
+Configurations run: 4. Baseline controls: PASS.
+Unmet memory expectations: 8/8 observations across two claims.

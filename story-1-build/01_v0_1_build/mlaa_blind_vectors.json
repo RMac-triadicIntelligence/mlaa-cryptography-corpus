@@ -1,0 +1,2510 @@
+{
+ "cases": [
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v01",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "a03ccc694946037026c9b611fe25bd1d976c4d4919ddbd8f7c3077b3422c0af5",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "a540857f75d4426a464afe918e91814dec90585aefe9c10343135ac5cf6c393c",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v02",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "b4f1bbf2ed0996fb99d43cbf80e8d72dc9b578b333f2d4d950a84da444c399fb",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": null
+     },
+     {
+      "biography_hash": "74a18be802787a4f178022f67cd6588ac25d391155fa02d8c2d27775592f2c1c",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "a385ff6a528521b79edc33d977794d1b23a8fd2ac170e8be49b8745dcd5e360c",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "8ae2a54349bf15298cd54cee8c05f4a1f0cd7dbd0ef5a9572418b6edcc6469e7",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "e30b1f6c0befdc79af1c8e2175f5c989eddb4dc15c292ddfa4ceac796ece9ec6",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v03",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "a03ccc694946037026c9b611fe25bd1d976c4d4919ddbd8f7c3077b3422c0af5",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "e6a90a42077cb6b0286222d14076644b84dfe63199d20f5baecc4558accf1165",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "55ef99cf05d8aa3a8e59faee839bc2d51422ffda9c057308737ec69b5c7d8426",
+    "sig": "a25ebbc7c5032683d08e35a7396cebeee27522270f0709da23951537cd6dc0394f616d65a89f6b71678fc2054b0dc1ae403bc2de27a62aa7d554f80469332a05"
+   },
+   "id": "v04",
+   "lineage": {
+    "entries": [],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v05",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a38c441994fdb2e10d5886f856c72f1ef4924ad61bd03274fe370dee12b7c79",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "3d9ae2611f89c82d831e11a099a18b4f5fe878bd0a081cb47bfb2ef3581576de",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "c112e127d235fab3bf3433376d176ed76a67ffadeb795b5489bbc0d2c6fbca67",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "7cd2ac8c749dc24cee8ef614fd0cd378f430c744c47e267264d019161f772414",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "33c6dd5cd3067da1d0734d05160cef809de972049a7fcbf9d8ae7069a91d2a15",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v06",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "a03ccc694946037026c9b611fe25bd1d976c4d4919ddbd8f7c3077b3422c0af5",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "3047a369a376f9154b132c67090cf2ceaa0e313b5caa86cde63bb2f3c19d2b5a",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       14,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "7fa68620e415ed2568045ad75ab713a36120175d711fb5dca6b73447081bd4dd",
+    "sig": "89de17c7ef7e0d0abd0021a50879bd9e129293f668c94e026cab3eeab8c3b210c9db7942214b98a89153d2d67a700834e75ef6c9c0fd1f6e0bffa3c1c80d190d"
+   },
+   "id": "v07",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "courage",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "65c74d546fd33f5cb8f6866070285a267f34f1b90dad2c8a84aa8450c519c828",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "d627278a4cd51f978575b9b566b631af6c37931337c5a7030ee17eb5c9c54dd03a4c97cadab942f86b91c8aadf877c7bb199862ca19e8de07a9e0665a01b9005"
+      }
+     },
+     {
+      "biography_hash": "7db8a3652014804626036237da9e678cdffd3cabe6d0dc975cd1610595f49876",
+      "kind": "transfer_in",
+      "proposal": {
+       "donor_biography_hash": "a03ccc694946037026c9b611fe25bd1d976c4d4919ddbd8f7c3077b3422c0af5",
+       "from": "a1d48aa2f137eb896076f158a813a76e",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245"
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "42bfe34506108914f5f5fbd7332da19bcb83c65d4e9ff90506041fe8753db110",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "408989362fa5adf819b420fc97eb167bbfb7a8d63833fc35887e7df7f50bde472e5450ae8b35da296ce3f8e577305adf1b8b5d337668e67386428f7b8042290d"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "d5c32b042a121f483435520ea1414f78",
+     "organism_key_id": "7057058cd2dbc02a89d4bc69eed613388db03d2ea6cdd1f902ab81e1088fe89a",
+     "sdkp": [
+      1,
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {
+    "a1d48aa2f137eb896076f158a813a76e": {
+     "genesis_authorization": {
+      "carrier": "ed25519",
+      "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+      "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+     },
+     "lineage": {
+      "entries": [
+       {
+        "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+        "kind": "mutation",
+        "proposal": {
+         "set": {
+          "trait": "patience",
+          "value": 1
+         }
+        },
+        "sdkp": [
+         2,
+         1,
+         1,
+         0
+        ],
+        "token": {
+         "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+         "carrier": "ed25519",
+         "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+         "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+        }
+       },
+       {
+        "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+        "kind": "mutation",
+        "proposal": {
+         "set": {
+          "trait": "kindness",
+          "value": 1
+         }
+        },
+        "sdkp": [
+         2,
+         2,
+         1,
+         1
+        ],
+        "token": {
+         "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+         "carrier": "ed25519",
+         "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+         "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+        }
+       },
+       {
+        "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+        "kind": "succession",
+        "proposal": {
+         "new_principal": {
+          "carrier": "ed448",
+          "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+         }
+        },
+        "sdkp": [
+         3,
+         2,
+         2,
+         1
+        ],
+        "token": {
+         "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+         "carrier": "ed25519",
+         "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+         "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+        }
+       },
+       {
+        "biography_hash": "a03ccc694946037026c9b611fe25bd1d976c4d4919ddbd8f7c3077b3422c0af5",
+        "kind": "mutation",
+        "proposal": {
+         "set": {
+          "trait": "patience",
+          "value": 2
+         }
+        },
+        "sdkp": [
+         3,
+         3,
+         2,
+         2
+        ],
+        "token": {
+         "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+         "carrier": "ed448",
+         "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+         "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+        }
+       },
+       {
+        "biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+        "kind": "transfer_out",
+        "proposal": {
+         "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+         "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+         "to": "d5c32b042a121f483435520ea1414f78"
+        },
+        "sdkp": [
+         4,
+         3,
+         3,
+         2
+        ],
+        "token": {
+         "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+         "carrier": "ed448",
+         "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+         "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+        }
+       },
+       {
+        "biography_hash": "a540857f75d4426a464afe918e91814dec90585aefe9c10343135ac5cf6c393c",
+        "kind": "forgiveness",
+        "proposal": {
+         "release": {
+          "constraint": "burden of entry 1",
+          "entry": 1
+         }
+        },
+        "sdkp": [
+         4,
+         4,
+         3,
+         3
+        ],
+        "token": {
+         "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+         "carrier": "ed448",
+         "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+         "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+        }
+       }
+      ],
+      "genesis": {
+       "format": "MLAA-0.1",
+       "hash_carrier": "sha256",
+       "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+       "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+       "sdkp": [
+        1,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "7fa68620e415ed2568045ad75ab713a36120175d711fb5dca6b73447081bd4dd",
+    "sig": "89de17c7ef7e0d0abd0021a50879bd9e129293f668c94e026cab3eeab8c3b210c9db7942214b98a89153d2d67a700834e75ef6c9c0fd1f6e0bffa3c1c80d190d"
+   },
+   "id": "v08",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "courage",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "65c74d546fd33f5cb8f6866070285a267f34f1b90dad2c8a84aa8450c519c828",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "d627278a4cd51f978575b9b566b631af6c37931337c5a7030ee17eb5c9c54dd03a4c97cadab942f86b91c8aadf877c7bb199862ca19e8de07a9e0665a01b9005"
+      }
+     },
+     {
+      "biography_hash": "384be68c98896de3c789b8ccd5e25dc40484b9d68e1bbe25d8439a17fa55c3c2",
+      "kind": "transfer_in",
+      "proposal": {
+       "donor_biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+       "from": "a1d48aa2f137eb896076f158a813a76e",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245"
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "47d32afddc09ec2b4f11341940fb7a5b1003f9f31cd8f817569dabd36b07ae3f",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "d1068e70a8afc2d0aa34321e21ad37735f6c4e6c5d36d612627898b45a85c2cd154bb2df4f1c5106d433485ec6e56c9b8b3d2c680bdd15d6691a92bbc4214a0f"
+      }
+     },
+     {
+      "biography_hash": "72bef09459035ae8b56c06f0241c66c607b6762a8c6021786cccfae124a18e0a",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "courage",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "dc868cec39d5c6259feab368a922fd103b03fcc630683101813d8587286d8433",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "682d27b4ecb4de5154a55c6de144f0e37022a7f2abe38be38cce68bfe2dcce3e310ee061f4c25ba971215a543d21491051f437448dcefd724e22cd1b0874f908"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "d5c32b042a121f483435520ea1414f78",
+     "organism_key_id": "7057058cd2dbc02a89d4bc69eed613388db03d2ea6cdd1f902ab81e1088fe89a",
+     "sdkp": [
+      1,
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v09",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "83840719aaf3ec7301c8ee65ea33cdbca0858fdb7ab8d51ba86d2d970992cfdb",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "allegiance",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       0,
+       0
+      ],
+      "token": {
+       "binding": "dc47cb9c39d52ca5c62c9d410939e755a77906db17df140edc845766243107c8",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "9718a6343df549680c18d2d819ec89409b6c92fa1bbadeeae01712a7753875b100887ffdc0c121aeafa311226c98a0959d0c07a68285c5dadc58dffc4586d101"
+      }
+     },
+     {
+      "biography_hash": "14fd5357b7e748ad0445be93b8be8f940a6e4409b3af8398ead5f6db87eaae52",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "7202071fd6fdcce567a9950058c98fa7e79741ec02d6c55ad022bc0ed09acb97963f6456887e2e5f2527685d09a036bad9e9dcb90997cab680"
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       0,
+       0
+      ],
+      "token": {
+       "binding": "1e9b7f1f22e8eae40d5942a89fb89391ecc380022d120f42626f0c9e68c21041",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "183e5d0b8d1fe25ff4285ed035a1fff977d144d82ca606fc86ab0c477b837e03ffbc4ca4afa79158a1fbc8751b8c43a30abde9f136ce984dc1834a9642fe3800"
+      }
+     },
+     {
+      "biography_hash": "0933df888a5d3d358528ef94cddc355a24da8e699b1b5509208ee608ef46c56c",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "allegiance",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       0,
+       0
+      ],
+      "token": {
+       "binding": "b35ff724a73b0fd32ead933d440d2154bec65e5c024f2d27bd21535a0be7518e",
+       "carrier": "ed448",
+       "key_id": "36bfe76e94ef90739fef9a968db48f40abfc8b3e874cfe40b95ac2ef54003080",
+       "sig": "8a776498c8762db49b07ee197f1cae0441c72e433c819f56abda2f19c8ea5428aef7e563bf4cfc30f3beec6f27c7340fa29c660269b40dce80de1a798609d624ba43d46cbd6252a15e1221d1abffb38fa9731d5c6ba02462722b90370b5a94f4f6debbc23c772a5f0e8d868ab71719fb3300"
+      }
+     },
+     {
+      "biography_hash": "ae3e9b06dc50486b42b060cf7f9e4b246352381ea8c7cfe896c498a0b1e10e37",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "allegiance",
+        "value": 3
+       }
+      },
+      "sdkp": [
+       5,
+       5,
+       0,
+       0
+      ],
+      "token": {
+       "binding": "5a2f0dcdaf8aa67165da28d794d311ef6329689229f555fd2376a723a53e52e5",
+       "carrier": "ed448",
+       "key_id": "36bfe76e94ef90739fef9a968db48f40abfc8b3e874cfe40b95ac2ef54003080",
+       "sig": "8609401632d197308021ce00d969be3f5bc1bcd8022b5de3029b15dc7824725dde4b4876372ed04ad6ff0f4ecf9042bd4b81aeb026f81dcf00b0106995d77f1031963eea7b30e8096b1b896d569a8aa3e97c8763aa9ec4f3f2e8ced5b612b58dfd437cfe96132ae06a5d7a1ad12e5d5e0d00"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "7fa68620e415ed2568045ad75ab713a36120175d711fb5dca6b73447081bd4dd",
+    "sig": "89de17c7ef7e0d0abd0021a50879bd9e129293f668c94e026cab3eeab8c3b210c9db7942214b98a89153d2d67a700834e75ef6c9c0fd1f6e0bffa3c1c80d190d"
+   },
+   "id": "v10",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "courage",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "65c74d546fd33f5cb8f6866070285a267f34f1b90dad2c8a84aa8450c519c828",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "d627278a4cd51f978575b9b566b631af6c37931337c5a7030ee17eb5c9c54dd03a4c97cadab942f86b91c8aadf877c7bb199862ca19e8de07a9e0665a01b9005"
+      }
+     },
+     {
+      "biography_hash": "384be68c98896de3c789b8ccd5e25dc40484b9d68e1bbe25d8439a17fa55c3c2",
+      "kind": "transfer_in",
+      "proposal": {
+       "donor_biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+       "from": "a1d48aa2f137eb896076f158a813a76e",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245"
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "47d32afddc09ec2b4f11341940fb7a5b1003f9f31cd8f817569dabd36b07ae3f",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "d1068e70a8afc2d0aa34321e21ad37735f6c4e6c5d36d612627898b45a85c2cd154bb2df4f1c5106d433485ec6e56c9b8b3d2c680bdd15d6691a92bbc4214a0f"
+      }
+     },
+     {
+      "biography_hash": "72bef09459035ae8b56c06f0241c66c607b6762a8c6021786cccfae124a18e0a",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "courage",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "dc868cec39d5c6259feab368a922fd103b03fcc630683101813d8587286d8433",
+       "carrier": "ed25519",
+       "key_id": "dac73928036010076877a4a0bcdf7a53688dc2e2180b12c2a35f2d41e6646fff",
+       "sig": "682d27b4ecb4de5154a55c6de144f0e37022a7f2abe38be38cce68bfe2dcce3e310ee061f4c25ba971215a543d21491051f437448dcefd724e22cd1b0874f908"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "d5c32b042a121f483435520ea1414f78",
+     "organism_key_id": "7057058cd2dbc02a89d4bc69eed613388db03d2ea6cdd1f902ab81e1088fe89a",
+     "sdkp": [
+      1,
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {
+    "a1d48aa2f137eb896076f158a813a76e": {
+     "genesis_authorization": {
+      "carrier": "ed25519",
+      "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+      "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+     },
+     "lineage": {
+      "entries": [
+       {
+        "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+        "kind": "mutation",
+        "proposal": {
+         "set": {
+          "trait": "patience",
+          "value": 1
+         }
+        },
+        "sdkp": [
+         2,
+         1,
+         1,
+         0
+        ],
+        "token": {
+         "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+         "carrier": "ed25519",
+         "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+         "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+        }
+       },
+       {
+        "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+        "kind": "mutation",
+        "proposal": {
+         "set": {
+          "trait": "kindness",
+          "value": 1
+         }
+        },
+        "sdkp": [
+         2,
+         2,
+         1,
+         1
+        ],
+        "token": {
+         "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+         "carrier": "ed25519",
+         "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+         "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+        }
+       },
+       {
+        "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+        "kind": "succession",
+        "proposal": {
+         "new_principal": {
+          "carrier": "ed448",
+          "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+         }
+        },
+        "sdkp": [
+         3,
+         2,
+         2,
+         1
+        ],
+        "token": {
+         "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+         "carrier": "ed25519",
+         "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+         "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+        }
+       },
+       {
+        "biography_hash": "a03ccc694946037026c9b611fe25bd1d976c4d4919ddbd8f7c3077b3422c0af5",
+        "kind": "mutation",
+        "proposal": {
+         "set": {
+          "trait": "patience",
+          "value": 2
+         }
+        },
+        "sdkp": [
+         3,
+         3,
+         2,
+         2
+        ],
+        "token": {
+         "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+         "carrier": "ed448",
+         "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+         "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+        }
+       },
+       {
+        "biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+        "kind": "transfer_out",
+        "proposal": {
+         "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+         "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+         "to": "d5c32b042a121f483435520ea1414f78"
+        },
+        "sdkp": [
+         4,
+         3,
+         3,
+         2
+        ],
+        "token": {
+         "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+         "carrier": "ed448",
+         "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+         "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+        }
+       },
+       {
+        "biography_hash": "a540857f75d4426a464afe918e91814dec90585aefe9c10343135ac5cf6c393c",
+        "kind": "forgiveness",
+        "proposal": {
+         "release": {
+          "constraint": "burden of entry 1",
+          "entry": 1
+         }
+        },
+        "sdkp": [
+         4,
+         4,
+         3,
+         3
+        ],
+        "token": {
+         "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+         "carrier": "ed448",
+         "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+         "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+        }
+       }
+      ],
+      "genesis": {
+       "format": "MLAA-0.1",
+       "hash_carrier": "sha256",
+       "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+       "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+       "sdkp": [
+        1,
+        1,
+        0,
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v11",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "f281f516512a4a0ef7491e893bdf41a9b00e087aa7dc35bf60ccae0ebe2fb670",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+       "sig": "4178f19550b10d25df078d533e998531411bd1d16eb3ad2f94a7c47f6cf2ec6893e16c6fbde0f043aa0d53d8dc7423f0b4a10c414cb1084158ebc8491bba1b09"
+      }
+     },
+     {
+      "biography_hash": "523b916244e4990ca6319f8d3a021efb3c8053b38465bbbd3493dbd26beadd62",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "5078ce4a9750e7c153f692fe4ac940499425bf4173d85e81035edc8fdecbcf45",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "11f1db8cd81d59aeccd217726ab582a7f24b76d8367333b1fcfa8c4b6c795da3",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "ba00033556222c42a2864c1b692d05777db7faac182474f0aba29bf88653e1e2",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v12",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "bc845e0eb30355bf90ef88b155243f326a402d0d3c8e12bb7213991324f4782b",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 999
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "688c5db82264caa6e9d227d8aceec24a642fc3d5790eb0a4ac8a51c30d1bffe5",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "2c9fccc92d3caf1963287eff7e1ef600aac52b7bdbc30be281a9c0d6e1cf7aaa",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "6d11d81a2183666702ae6dd5850ffd0b5696494bf4f3c0c815ac3fcae2f2b698",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "155d23f120c2094d596fb5fbfedea7a15365be65123188cb133eacad598ee09c",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "1052998a00c49a4c49bc2a48eead70228d8b7b7a2a53cc66100f809b75b28cf3",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v13",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "9da1900235c53c411243398b24c2f8355549740e9ab0da7781456b95a6d329cf",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "n",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "0bfb88758be894779dc43bacea11dc08a091e4e5b71d403c28385805a2b4d6b3",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "fbe65a8142cf873dd43bdcb4c26746a85ea56ab2fd62df6c05d146bce3a173c63c8ed476038030f0cad81657a8fb2cf4009e202809a218a16184f20296380a04"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v14",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "2cae8d0875bf9639446e4645d28423d3a03b6cd98de8d2f7c6fb44afcfd4d9de",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed25519",
+        "pub": "55ef99cf05d8aa3a8e59faee839bc2d51422ffda9c057308737ec69b5c7d8426"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "9c6f22cd2e30568d75766cfc4c534a510513dc0a3512219fe71b28cb020bc6b2",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "c35c9ef4d21ea8d45f149ecd8e680a38608598b2ce431b61807ff617be91d8332e45574290a764e2bf73d4623eb369977305abc8be693ba715f9164ed29a0403"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "00609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v15",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "a03ccc694946037026c9b611fe25bd1d976c4d4919ddbd8f7c3077b3422c0af5",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "af51d58090a9ec50ca1ffc3d0ec6c15e7b932beb26937da61a5c95f97b50d514",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "a540857f75d4426a464afe918e91814dec90585aefe9c10343135ac5cf6c393c",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v16",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "cf2aef0e40c560729d59bb178cc8868db7ff0165703ab9405eea7290304e9363",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "92784e3a692f3d76c11741dbb0ba09afa2771fe98d8d21965d1860d45e743cc0ec462c3d71f3db6039edba3def3eb0b7ad02455d05019719c7bf252ad99b650b"
+      }
+     },
+     {
+      "biography_hash": "2e2447d5fc2d30787ea52be1cd21c006af0735b01d519cde15ea6fb2811178f5",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "783b70bbcd58f615ef8c850efb1cc2e35366a4ba04bfbbb54c4c2801e6d2e681",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v17",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "f3d922cc9d8bb4bd9df8f87f0e89cc283d50fafc847fdde92c718e25a6fa4f0d",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     },
+     {
+      "biography_hash": "a6c48de034fc4f437fadc325d505d3ba613f8bcf8f184cb6a045230d9cde9823",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 2
+       }
+      },
+      "sdkp": [
+       3,
+       3,
+       2,
+       2
+      ],
+      "token": {
+       "binding": "8722a876f2c51086786fa77fe3bea6007bb9dce5fbbdde5c87cc35421f32a208",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "bc6b9b682a3bdb5fedced905cce50b1c750fc6dc37aa72bde46e29dedd5e46b77142d14bf19514ee5cab07679994c6a79c251b75a58ccacb00870f4328f14d44dd5bacaf64a7c97ef135186ca8c71a8f00440483f4152185240f1b2feab5ce0da4fe2a47c113aa6b984fcf71c27daff91300"
+      }
+     },
+     {
+      "biography_hash": "d6f271e76d9a7378452102185e9d4ad6cbebbae163918357d137972afb89c56d",
+      "kind": "transfer_out",
+      "proposal": {
+       "recipient_tip": "0e2c9e278ed375533ca1b4faf1c0b96d0aeda7b4e6c04ea80cd50c80b9cd16fc",
+       "segment_hash": "5590fa88fbb65e033e74136c4a0088eed981a1240511eb3b5fb4504501d20245",
+       "to": "d5c32b042a121f483435520ea1414f78"
+      },
+      "sdkp": [
+       4,
+       3,
+       3,
+       2
+      ],
+      "token": {
+       "binding": "71d4ade36858594d2171961e24fe4d65bdf3a8ee7d073cd8d94efb872710ee8d",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "44d30e7a56ad93a39f50eb3672c26078733cfb36c2a5f5001be64fe365c5952d3f0faac9a4f89e6d04dcbecd6fc8ef2a1c76c7c1c2cf01c6809dd246fc6aae1b96ab3601f2b5c918d471b4b7e2265b7937851e55fb1ccf309b430e8d0e061530e51c47cfadd0081f83f656e3c701708a1a00"
+      }
+     },
+     {
+      "biography_hash": "f620993345b17226817fbd05fc546b809a4c8578c7deba4aad0401c493f5a568",
+      "kind": "forgiveness",
+      "proposal": {
+       "release": {
+        "constraint": "burden of entry 1",
+        "entry": 1
+       }
+      },
+      "sdkp": [
+       4,
+       4,
+       3,
+       3
+      ],
+      "token": {
+       "binding": "8a3fcd732500174afca78395c7ee073d4aca1e6b3001adaafe31ccf373458b36",
+       "carrier": "ed448",
+       "key_id": "ca17c01351efeea6c7083477bd421a10e3b7b5e7bca584d809cf85a199e1d0f3",
+       "sig": "dc85d86b131acd39b0d2a5077315fcd84d1f92d6e31a330b1377e15292aeab7b1b2b33b4da1c1af94c06fec0b682d63b55203689c21850750048a3a08fadb826bedeed0a340b4f8556e1dc931d52a407a31e9fb524b4409562c2c409127817f4e8c7366dfed6a3e5f067d4d77fc521411300"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  },
+  {
+   "genesis_authorization": {
+    "carrier": "ed25519",
+    "pub": "d3ff9fef50a6923cc0eeee93a0faa4b50f7fd9dcfdd529faf17af9c1c7d67b72",
+    "sig": "f3609b7f1a47cbcb87a599e303f3b7c9685a4e835888f72810e1fb964a7b79835d35a00e56772805875a98113dbba8def7464dfc0f779d72368e080d23642f0c"
+   },
+   "id": "v18",
+   "lineage": {
+    "entries": [
+     {
+      "biography_hash": "82c6dc9836362fef4320217d8404bf6d559c3d89115d1adea2fc10a53a35de75",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "patience",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       1,
+       1,
+       0
+      ],
+      "token": {
+       "binding": "68c3e56e2bf9f6080c999879313b90bf664f14682261350b0552f47d28507d7e",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "3ffea143f2d4be9bccc2178412f6264eeb7a9af6049013ead6b5f35073ae1d75c5b5ca0ea53248b42b8714f4a684d9785f09850ff4d52d14badc74fcaf0f370c"
+      }
+     },
+     {
+      "biography_hash": "6a8ca8d4861a437294f0472005ffaa19c642225e74b2a3c17175b4b26eb592c1",
+      "kind": "mutation",
+      "proposal": {
+       "set": {
+        "trait": "kindness",
+        "value": 1
+       }
+      },
+      "sdkp": [
+       2,
+       2,
+       1,
+       1
+      ],
+      "token": {
+       "binding": "727c19bb7099c7241b49d47f613fc5623de0ee744a8c7a6324adaf7b966843c9",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "8a04fd1a1b37de16f4b6bf1006dfde8461872b8770c8843690adf39dbeae6450b1d7f5092f95b32df73151feb4ba7817aa4aa308bda44c9ee3a71b3856028f0c"
+      }
+     },
+     {
+      "biography_hash": "099a842f4db5bec956ce4907ebd89a54b72296674c3f98a885df55c0801b07bc",
+      "kind": "succession",
+      "proposal": {
+       "new_principal": {
+        "carrier": "ed448",
+        "pub": "402ebf228913ec8293142090e42f6d6e9a2691df29567aa5ef6ab0aa7e289c39db995472ebd589ce24bbcad01c8eee5020a1ca881609bb4e00"
+       }
+      },
+      "sdkp": [
+       3,
+       2,
+       2,
+       1
+      ],
+      "token": {
+       "binding": "d481eaf017b1eeac8fde6e5a39a3d588792f1e2b9ef484e52e1aa97ead8e2f71",
+       "carrier": "ed25519",
+       "key_id": "8ce346ddc582a981e9e15c21db60018117d5ae55d536e48fcd4344366835795b",
+       "sig": "34fc119e06a64bb1c8a84d92cea1fd95d636d36acffe849e38dad91daa3d33da3eaec6c5fed4224d4f1471a1625ed52c523ce57902c14f28e728c3e6ad541001"
+      }
+     }
+    ],
+    "genesis": {
+     "format": "MLAA-0.1",
+     "hash_carrier": "sha256",
+     "lineage_id": "a1d48aa2f137eb896076f158a813a76e",
+     "organism_key_id": "338c3332e3472d02f1a8813de7b5fafbf84f5059ca652ec683cbe1389ca3f2e6",
+     "sdkp": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "peers": {}
+  }
+ ],
+ "format": "MLAA-0.1-vectors",
+ "note": "Verify each case with the walk in MLAA_v0_1_Wire_Spec.md. Verdicts are withheld.",
+ "terrain": {
+  "min_axes": 2
+ }
+}

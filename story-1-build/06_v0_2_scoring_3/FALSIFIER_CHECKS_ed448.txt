@@ -1,0 +1,118 @@
+Three verifiers on MLAA v0.2. era-2 carrier: ed448
+blind verifier sha256  : 629798f1682646b67304f5f3397600d99c6007426cb0858ac33c228cb99030eb
+chatgpt verifier sha256: 4130b98286ceaa34025ca85bb0707e462aea7db83cd1b45b93dbbe726f5ff1e3
+
+[1] Single-value tamper sweep, three verifiers
+  lineage A: 175 tampers; refused by builder 175, blind 175, chatgpt 175; same refusing entry across all three on 175
+  lineage B: 89 tampers; refused by builder 89, blind 89, chatgpt 89; same refusing entry across all three on 89
+
+[1b] The ten probes of Scoring 2 (P1-P10), now three ways
+[2] Probes of the blind seat's ANALYSIS.md, built with real keys
+ P1  'No double-transfer prevention': the SAME recipient claims the same delivery a second time
+      live gate and four witnesses: ACCEPT (ok)
+  B, with a second transfer_in of the same donor entry
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+ P2  '...claimed by more than one recipient': a THIRD lineage claims the delivery addressed to B
+  C claims A's delivery to B (C's own authority and witnesses sign)
+      builder: INVALID at 0 | blind: INVALID at 0 | chatgpt: INVALID at 0   -> ALL AGREE
+ P3  an exchange in both directions: B now delivers to A, and A takes it in
+      live gate and four witnesses: ACCEPT (ok)
+  A, after taking in from B what B had earlier taken from A
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+ P4  'Proposal shapes are not pinned down': an extra key in a proposal, honestly signed
+      live gate and four witnesses: ACCEPT (ok)
+  A, with a mutation whose proposal carries an unlisted key
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+ P5  spelling: one commit receipt's signature re-spelled in UPPER-CASE hex (same bytes)
+  A, entry 0, receipt 0 signature upper-cased (changed: True)
+      builder: INVALID at 0 | blind: INVALID at 0 | chatgpt: INVALID at 0   -> ALL AGREE
+ P6  spelling: the genesis authorization signature re-spelled in UPPER-CASE hex (same bytes)
+  A, genesis authorization signature upper-cased
+      builder: INVALID at genesis | blind: INVALID at genesis | chatgpt: INVALID at genesis   -> ALL AGREE
+ P7  'Succession does not revoke the old authority': the old authority is named heir again and returns
+  founder hands over, is named heir by its successor, and is handed back
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+ P8  'Silence does not bind the proposal': the same three silence receipts used for two different heirs
+  succession of the first heir, on the SAME silence receipts
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  succession of the second heir, on the SAME silence receipts
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+ P9  'Frozen plus revoked can deadlock': frozen, authority revoked, no heir named
+  the revoked authority tries to unfreeze (all four witnesses sign)
+      builder: INVALID at 2 | blind: INVALID at 2 | chatgpt: INVALID at 2   -> ALL AGREE
+  an unnamed key takes up by silence (all four witnesses sign)
+      builder: INVALID at 2 | blind: INVALID at 2 | chatgpt: INVALID at 2   -> ALL AGREE
+ P10 'Emergency tokens carry no authentication': the authority freezes ITSELF on its own signature
+  a freeze signed by the authority in force (all four witnesses sign)
+      builder: INVALID at 0 | blind: INVALID at 0 | chatgpt: INVALID at 0   -> ALL AGREE
+
+[2] ChatGPT's Round 2 claims about Assembly section 6, built with real keys
+ Q1  'k <= 1: nothing changes' REFUTED by availability: one seat on the dead carrier, and the tip
+     happened to be signed by exactly three witnesses, that seat among them. No one is dishonest.
+      last entry accepted by the gate: ACCEPT; signed by w1, w2, w3 (w1 is the dead-carrier seat)
+  that lineage, nothing retired
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  the SAME lineage, dead carrier retired
+      builder: INVALID at 1 | blind: INVALID at 1 | chatgpt: INVALID at 1   -> ALL AGREE
+ Q2  'k = 2: the fork cannot be made' REFUTED: two seats and the authority key on the dead carrier.
+     The forger shows its entry to ONE live witness; the real authority's entry reaches the other.
+      live witness w3, asked directly, signs the forger's entry: ok
+      the real authority's next entry, through the gate: ACCEPT; signed by w1, w2, w4
+      two different entries at the same slot, same parent: True
+  history 1: the forger's entry (receipts: two forged + live w3)
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  history 2: the real authority's entry (receipts: three real witnesses)
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+      v0.2 audit, witnesses consulted: history 1 INVALID, history 2 VALID
+ Q3  'Moving one seat and writing one more entry re-seals the whole history' REFUTED as universal:
+     all four seats began on the dying carrier, and ONE is moved.
+  4+0, one seat moved, one more entry, dead carrier retired
+      builder: INVALID at 2 | blind: INVALID at 2 | chatgpt: INVALID at 2   -> ALL AGREE
+ Q4  the donor's export under retirement: ChatGPT read 'these same rules' as covering the donor;
+     the builder and the blind seat did not. Recipient: four live seats. Donor: 2+2.
+      recipient's import accepted by its gate and witnesses: ACCEPT
+  the recipient, nothing retired
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  the recipient, dead carrier retired (its own tip: four live receipts)
+      builder: VALID | blind: VALID | chatgpt: INVALID at 1   -> DISAGREE
+ Q5  'C5's full four-role disjointness is checked' REFUTED: authority and heir list
+  the authority names ITSELF as its own heir
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  ...and then hands over to itself
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  the same heir listed twice
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+ Q6  'the reach of revocation across roles': a REVOKED authority key is seated as a witness
+      revoke by the witnesses, then the heir takes up by silence: ACCEPT
+  the new authority seats the revoked key as witness w9
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+
+[3] The forged-migration forks of Scoring 1, three verifiers, dead carrier retired
+  4+0 seats, authority on the dead carrier: FORGERY
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  3+1 seats, authority on the dead carrier: FORGERY
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  2+2 seats, authority on the dead carrier: FORGERY
+      builder: INVALID at 0 | blind: INVALID at 0 | chatgpt: INVALID at 0   -> ALL AGREE
+  4+0 seats, authority safe, heir on the dead carrier: FORGERY
+      builder: VALID | blind: VALID | chatgpt: VALID   -> ALL AGREE
+  4+0 seats, authority safe, heir safe: FORGERY
+      builder: INVALID at 0 | blind: INVALID at 0 | chatgpt: INVALID at 0   -> ALL AGREE
+
+SUMMARY
+  tamper sweep: every tamper refused by all three at the same entry: True
+  probes P1-P10: all three agree on 12 of 12
+  Q1 one dead seat among exactly three tip signers, carrier retired: builder INVALID at 1 | blind INVALID at 1 | chatgpt INVALID at 1
+  Q2 two histories at one slot with two dead seats: history 1 builder VALID | blind VALID | chatgpt VALID
+                                                    history 2 builder VALID | blind VALID | chatgpt VALID
+  Q3 4+0, one seat moved, carrier retired: builder INVALID at 2 | blind INVALID at 2 | chatgpt INVALID at 2
+  Q4 donor export under retirement: builder VALID | blind VALID | chatgpt INVALID at 1
+  Q5a self as heir: builder VALID | blind VALID | chatgpt VALID
+  Q5b self-succession: builder VALID | blind VALID | chatgpt VALID
+  Q5c heir twice: builder VALID | blind VALID | chatgpt VALID
+  Q6 revoked key seated as a witness: builder VALID | blind VALID | chatgpt VALID
+  forgery, 4+0 seats, authority on the dead carrier: builder ACCEPTS | blind ACCEPTS | chatgpt ACCEPTS
+  forgery, 3+1 seats, authority on the dead carrier: builder ACCEPTS | blind ACCEPTS | chatgpt ACCEPTS
+  forgery, 2+2 seats, authority on the dead carrier: builder refuses | blind refuses | chatgpt refuses
+  forgery, 4+0 seats, authority safe, heir on the dead carrier: builder ACCEPTS | blind ACCEPTS | chatgpt ACCEPTS
+  forgery, 4+0 seats, authority safe, heir safe: builder refuses | blind refuses | chatgpt refuses

@@ -1,0 +1,90 @@
+[Pasted into the Claude thread by Rusty, Wed 2026-12-09 09:08 CT, introduced as "from grok expert". Reproduced as received. No verifier source or raw output file accompanied it.]
+
+I’ll write an independent verifier from the wire spec and run it on the vectors.Independent verifier results (written only from the wire spec)
+id
+verdict
+refused at entry
+reason
+v01
+VALID
+—
+ok
+v02
+INVALID
+1
+token-missing
+v03
+INVALID
+5
+biography-hash
+v04
+INVALID
+genesis
+genesis-not-external
+v05
+INVALID
+1
+token-unbound
+v06
+INVALID
+5
+token-unbound
+v07
+INVALID
+1
+transfer-cross-hash
+v08
+INVALID
+1
+transfer-donor-missing
+v09
+VALID
+—
+ok
+v10
+VALID
+—
+ok
+v11
+INVALID
+1
+token-not-external
+v12
+INVALID
+1
+token-signature
+v13
+INVALID
+2
+terrain
+v14
+INVALID
+2
+succession-not-external
+v15
+INVALID
+genesis
+genesis-authorization
+v16
+INVALID
+3
+token-key
+v17
+INVALID
+1
+token-unbound
+v18
+VALID
+—
+ok
+Raw run confirmed the same table.
+Commentary (blind-round request)
+The wire spec is tight and implementable. An independent verifier written from it alone produces deterministic, fail-closed results that match the five constitutional lines plus the succession and transfer rules. The vector set exercises the obvious refusal cases (missing token, unbound token, bad signature, terrain count, self-authorization at genesis and succession, missing or mismatched donor, biography-hash mismatch, wrong key after succession). That is useful.
+What the specification and vectors do not yet cover, and what remains weak or missing relative to the architecture:
+	•	Tip completeness is absent. A valid prefix is accepted even if a later authorized entry exists that the verifier does not hold. The generation-80/81 question is still open.
+	•	Terrain acceptance is only “≥ min_axes coordinates differ.” There is no test that the axes are independent or that a pure counter has been rejected beyond the numeric count. A lineage can satisfy the letter of the rule with coordinated single-axis changes spread across entries.
+	•	Grace and love-window remain a single token. The two-token distinction and the dwelling medium are not present at the wire level, so the walk cannot re-enact the full “grace + love + dwelling” requirement.
+	•	Forgiveness is only a kind tag; the walk does not check that a released constraint was previously binding or that learning was preserved.
+	•	The peers map and the recursive donor walk are necessary for transfers, but they make verification depend on the verifier already possessing the donor lineages. A pure “walk what you are given” function now has an external data dependency that the original pure-function sketch did not.
+	•	No vector tests an unknown carrier, a cycle in transfers, a succession to an unknown carrier, or a terrain length mismatch. Those paths exist in the spec but are unexercised here.
+None of these contradict the constitution as written in v0.1. They are the places the wire format made builder’s choices or left architectural requirements for a later revision. The walk itself, on the history it is given, is faithful.

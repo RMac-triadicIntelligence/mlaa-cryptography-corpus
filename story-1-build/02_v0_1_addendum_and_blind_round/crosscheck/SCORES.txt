@@ -1,0 +1,13 @@
+# Scores recorded 2026-12-09 (run from the r2 package layout)
+=== 2. ChatGPT vs answer key
+  verdict AND refusing entry match: 18/18
+=== 3. Grok Expert (pasted table) vs answer key
+  verdict AND refusing entry match: 18/18
+  reason label identical to the reference walk's internal reason code: 18/18
+  distinct labels used: 13 -> biography-hash, genesis-authorization, genesis-not-external, ok, succession-not-external, terrain, token-key, token-missing, token-not-external, token-signature, token-unbound, transfer-cross-hash, transfer-donor-missing
+=== ChatGPT's verifier as third verifier
+battery exit=0; battery lineages (both carriers): ChatGPT verifier agrees on verdict+entry 52/52
+tamper sweep, era-2 ml-dsa-65: ChatGPT verifier refused 132/132; same verdict as reference on 132/132
+  genuine A/B accepted by ChatGPT verifier: True, True
+tamper sweep, era-2 ed448: ChatGPT verifier refused 132/132; same verdict as reference on 132/132
+  genuine A/B accepted by ChatGPT verifier: True, True

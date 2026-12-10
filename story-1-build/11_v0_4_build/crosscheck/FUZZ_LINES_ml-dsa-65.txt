@@ -1,0 +1,3 @@
+Keyless rearrangement of v0.4 lines. live carrier: ml-dsa-65
+[F1] 4000 of 4000 rearranged copies hold together no further than they agree with the genuine line (four lines of 15 events; breaks by kind of edit: 0)
+[F2] 600 receipts pointed at a random position on the same line: accepted with a changed pointer 0; unchanged pointers accepted 35, refused 0

@@ -1,0 +1,4 @@
+fresh vectors r2: 12 cases; key holds 5 valid, 7 invalid
+reference walk matches key:  12/12
+second verifier matches key: 12/12
+third verifier matches key:  12/12

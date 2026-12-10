@@ -1,0 +1,120 @@
+MLAA v0.4 battery -- the one-use Keeper, against predictions sealed before it was built
+predictions file sha256: 832ea2080f10abaa3a3e72b6b67274ba568b828193bb2c47a6a15ac885b39d7f  (matches the seal)
+dead carrier: ed25519. live carrier: ml-dsa-65. v0.2 sources: imported unmodified.
+
+[C] Controls
+  C1   as predicted  predicted HOLDS        got HOLDS        a lineage kept by four lines of one-use Keepers walks
+  C2   as predicted  predicted HOLDS        got HOLDS        each line's outside authority grants a second counted batch on a new carrier; the lineage grows on and its earlier entries are byte-identical
+       lineage byte-identical after four grants: True; walks: True; grows on: True; earlier entries unchanged: True; Keepers now testifying are on ['ml-dsa-65']; unused Keepers the grants retired, per line: [7, 7, 7, 7]
+  C3   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of the lineage bundle
+       86 of 86 tampers refused
+  C4   as predicted  predicted REFUSED      got REFUSED      every single-value tamper of a Keeper line stops it short or takes it out of force
+       270 of 270 tampers, over four first lines and one line founded beside three; untampered, all five in force: True
+
+[N] The line's rules, one refusal each
+  N1   as predicted  predicted REFUSED      got REFUSED      a second testimony under a spent Keeper's key
+  N2   as predicted  predicted REFUSED      got REFUSED      a testimony by a key the outside authority never fixed in a batch
+  N3   as predicted  predicted REFUSED      got REFUSED      a grant signed by a key that does not match the authority's earlier commitment
+  N4   as predicted  predicted REFUSED      got REFUSED      a stranger's line with no fellow standing beside it
+  N5   as predicted  predicted REFUSED      got REFUSED      a ring: four new lines stand beside each other
+  N6   as predicted  predicted REFUSED      got REFUSED      a receipt citing a position beyond the reader's copy of the line
+  N7   as predicted  predicted REFUSED      got REFUSED      a receipt citing a testimony that is about another message
+  N8   as predicted  predicted REFUSED      got REFUSED      Keepers used out of the order the batch fixed
+  N9   as predicted  predicted REFUSED      got REFUSED      a new line with only two fellows standing beside it
+
+[H] The five holes of v0.3, as tests
+  H1a  as predicted  predicted HOLDS        got HOLDS        hole U1/P1/U2 (un-witnessing, crossing twice): one line shows an altered copy elsewhere; a reader holding the genuine line is unaffected
+       thin tip signed by k1, k2, k3; k1's line is shown with that testimony replaced; the reader's answer: conflict at position 2; lineage walks
+  H1b  as predicted  predicted DETECTED     got DETECTED     the altered copy beside the genuine one is two events under one one-use key: evidence anyone can hold
+       two testimonies under one Keeper key at position 2; two grants under one authority key at position 3
+  H1c  as predicted  predicted NOT STOPPED  got NOT STOPPED  a reader given ONLY the altered copy refuses a genuine thin tip
+       that reader, on the genuine lineage: commit-proof@1
+  H1d  as predicted  predicted RECOVERED    got RECOVERED    the absent fourth seat testifies later (the witness comes later) and that reader accepts
+       k4 follows what it missed and testifies; the entry is shown with k2, k3, k4; that reader: walks; a reader holding the genuine lines: walks; every hash in the lineage unchanged: True
+  H4a  as predicted  predicted REFUSED      got REFUSED      hole U3 (anyone who asks): a stranger asks three fellows whose operators have not decided
+       the three answer: no-operator-decision, no-operator-decision, no-operator-decision; a lineage that seats the stranger: line-not-in-force
+  H4b  as predicted  predicted HOLDS        got HOLDS        three fellows' operators decide yes, the fellows look, and the new line is in force
+       the three answer: ok, ok, ok, each spending one Keeper; the lineage that seats it: walks
+  X1   as built  operators said yes to a founding whose signature is bad; the fellows look, and answer: founding-does-not-hold
+  H5   as predicted  predicted REFUSED      got REFUSED      hole P2: a Keeper takes up authority inside a donor lineage; the recipient's walk now refuses
+       the donor read on its own: keeper-may-not-authorize; the v0.2 walk alone, on the donor: walks; the recipient with the delivery forced in, v0.2 walk alone: walks; v0.4 walk: donor:keeper-may-not-authorize@1
+  X2   as built  the recipient's living lines are asked to take that delivery in: REJECT (quorum:donor:keeper-may-not-authorize)
+
+[O] The count, and the outside
+  O2   as predicted  predicted STOPS        got STOPS        the batch is spent and the outside authority is silent: the gate refuses the next entry and the supply reads zero
+       three entries on a batch of three; the outside, asked: 4 of 4 silent; the next entry: REJECT (quorum:no-keeper-left); supply per line [0, 0, 0, 0]; what was already written still walks: True
+  O3   as predicted  predicted HOLDS        got HOLDS        the authority grants a new counted batch and the lineage resumes
+       four grants of three; the next entry: ACCEPT
+  O4   as predicted  predicted REFUSED      got REFUSED      a line dies; a thief holding every key it ever revealed cannot testify at a new position
+       a key it revealed, used again: the reader's answer to the longer copy: refused; made to hold it anyway: commit-proof@2; a key of the thief's own: the reader's answer to the longer copy: refused; made to hold it anyway: commit-proof@2
+  O6a  as predicted  predicted NOT STOPPED  got NOT STOPPED  an UNUSED Keeper key is stolen from a line's store: one forged testimony is accepted (custody)
+       the reader's answer to the thief's copy: taken; the entry with a forged testimony from k1: walks
+  O6b  as predicted  predicted DETECTED     got DETECTED     when the genuine line uses that position there are two events under one key
+       two testimonies under one Keeper key at position 2; the reader who took the thief's copy, shown the genuine line: conflict
+
+[T1] The forged migration of 9 December
+  T1a  as predicted  predicted REFUSED      got REFUSED      forged migration: fork from the genesis using every REVEALED key on the dead carrier; reader holds the current lines
+  T1b  as predicted  predicted WELL-FORMED  got WELL-FORMED  the same fork shown, with rewritten line copies, to a reader whose copies predate those testimonies
+  T1c  as predicted  predicted DETECTED     got DETECTED     T1b when the Keepers the genesis names are asked: INVALID
+  T1d  as predicted  predicted REFUSED      got REFUSED      the forger seats lines of its own by a forged witness change; reader holds current lines
+       four lines' first batches on the dead carrier, authority on it too: revealed Keeper keys per robbed line 10; reader holding current lines -> rewritten copies: conflict; fork commit-proof@0; forger's own lines line-not-in-force. Reader with founding-day copies -> fork walks, own lines walks; asked -> INVALID, INVALID
+       three of four on the dead carrier, authority on it too: revealed Keeper keys per robbed line 10; reader holding current lines -> rewritten copies: conflict; fork commit-proof@0; forger's own lines line-not-in-force. Reader with founding-day copies -> fork walks, own lines walks; asked -> INVALID, INVALID
+       four on the dead carrier, authority safe, heir on it: revealed Keeper keys per robbed line 10; reader holding current lines -> rewritten copies: conflict; fork commit-proof@0; forger's own lines line-not-in-force. Reader with founding-day copies -> fork walks, own lines walks; asked -> INVALID, INVALID
+
+[T2] The split view
+  T2a  as predicted  predicted WELL-FORMED  got WELL-FORMED  split view: two seats' unused keys and the authority key stolen; each history walks for a reader holding the matching line copies
+       k3, shown only the forger's entry, testifies: ok; the real entry: ACCEPT, by k1, k2, k4; forger's history with the thief's copies of k1 and k2: walks; the real history with the genuine lines: walks
+  T2b  as predicted  predicted DETECTED     got DETECTED     a scout round over the lineage, and the two copies of a robbed line side by side
+       3 pair(s) of lines hold different steps at slot 2; 2 line(s) exist in two versions, each with two testimonies under one Keeper key
+  T2c  as predicted  predicted REFUSED      got REFUSED      the forger's history, to a reader holding the genuine lines
+       commit-proof@1
+
+[T3] The thin tip
+  T3a  as predicted  predicted HOLDS        got HOLDS        thin tip: three testify; the lines move on to new batches; the tip still walks with nothing re-signed and nothing sealed
+       tip signed by k1, k2, k3; all four lines are then granted new batches and testify on ['ml-dsa-65']; the old tip: byte-identical and walks: True
+
+[T5] Three lines in one hand
+  T5   as predicted  predicted NOT STOPPED  got NOT STOPPED  three lines in one hand, with the lineage's authority key: two histories; asked, the honest fourth can only dispute
+       k4, shown a second history, testifies: ok; ONE reader holding all four genuine lines walks both: True; asked with k4 -> DISPUTED; with k4 unreachable -> VALID
+  X3   as built  each of k1, k2 spent two Keepers on two different steps at one slot of the lineage; its own line shows both, to anyone who holds both histories
+
+[T7] The orphan
+  T7   as predicted  predicted HOLDS        got HOLDS        an orphaned lineage (authority revoked, no heir): its Keeper lines are granted new batches and it still walks, unchanged
+       authority revoked, no heir; each line's own outside then grants it a new batch; lineage unchanged and walks: True; a new entry: REJECT (window)
+
+[A] Asking the lines
+  A1   as predicted  predicted HOLDS        got HOLDS        genuine lineage, Keepers asked: VALID
+  A2   as predicted  predicted DETECTED     got DETECTED     an old snapshot, Keepers asked: BEHIND
+  A4   as predicted  predicted WELL-FORMED  got WELL-FORMED  no Keeper reachable: WELL-FORMED and never VALID
+
+[M] Mutation lane: break one line rule at a time; its control must flip
+       caught    M1 a testimony by any key counts; the batch is not checked  (control N2)
+       caught    M2 a grant need not come from the key the authority fixed earlier  (control N3)
+       caught    M3 one fellow beside a founding is enough  (control N9)
+       caught    M4 any line that holds together counts, in force or not  (control N5)
+       caught    M5 a testimony counts whatever it is about  (control N7)
+       caught    M6 any line may be its own beginning  (control N4)
+  M    as predicted  predicted REFUSED      got REFUSED      mutation lane: each of six mutants of the line rules flips the control named for it
+       6 of 6 mutants caught
+
+  X    as predicted  predicted NOT BUILT    got NOT BUILT    a blind wire spec for v0.4
+
+[X] Found or added while building; not in the sealed list
+  X4   as built  a line named as an heir to authority: keeper-may-not-authorize
+  X5   as built  a grant retires the unused Keepers of the batch before it: one of them, testifying afterwards, is refused  [PROPOSAL]
+  X6   as built  a founding that fixes one of its own Keepers as the line's next authority does not hold (no Keeper authorizes Keepers)
+  X7   as built  FOUND WHILE BUILDING: a seat that names a line hides the line's keys from v0.2's rule that no key holds two seats. A lineage whose authority key is also fixed as a Keeper of a line that witnesses it: v0.2 walk alone: walks; v0.4 walk: role-overlap
+  X8   as built  the same for the organism's key, once a line has revealed it as a Keeper: role-overlap
+  X9   as built  mutant M7 a grant retires nothing: caught (control R1)
+  X10  as built  mutant M8 a Keeper may be its own line's authority: caught (control R2)
+  X11  as built  mutant M9 the lineage's authority may also be one of its Keepers: caught (control R3)
+  X12  as built  WRINKLE: a line has two writers. A testimony and a grant can both be the next event; each copy holds together, and no key was used twice. Two versions of the line, with no one to blame
+  X13  as built  WRINKLE: Keepers are a shared, counted supply. One lineage takes four steps on lines with a batch of four; a second lineage kept by the same lines then asks for one step: REJECT (quorum:no-keeper-left)
+  X14  as built  a reader who held a founding before its fellows stood is shown their pointers later: a list with a bad pointer is not taken; the true list is, and the line stands
+  X15  as built  a founding is as thin as its three fellows: a reader given an altered copy of ONE fellow's line does not have the new line in force (NOT STOPPED: True); a fourth fellow stands beside it later and that reader takes it (RECOVERED: True)
+  X16  as built  NOT STOPPED (custody): the key of a line's OUTSIDE is stolen before it is used. The thief grants itself fifty Keepers; a reader who had not seen that position: taken, and the thief's Keepers testify for the line: True. Shown the genuine line afterwards: conflict; the two versions side by side show no key used twice
+
+SUMMARY
+  predictions sealed: 40; run: 40; as predicted: 40; surprises: 0
+  outcomes: DETECTED 5, HOLDS 8, NOT BUILT 1, NOT STOPPED 3, RECOVERED 1, REFUSED 18, STOPS 1, WELL-FORMED 3
+  extras: 16 of 16 behaved as built

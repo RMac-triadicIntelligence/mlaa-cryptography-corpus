@@ -1,0 +1,150 @@
+MLAA v0.6 -- the story keeps its refusals. What happens. No predictions were written for this run.
+the outside authority's carrier: ed448. holders have no keys. v0.2 sources: imported unmodified.
+
+[A] The second seat's two expectations, and its table, put to v0.6
+  A.a  tilt alpha: three proposals, the middle one moving one axis; then one reader, three calls, the middle copy missing its entries
+       -> [2, 2, 0, 0] ACCEPT (ok): deposits [1, 1, 1, 1], crossings [1, 1, 1, 1], in dwelling 0; [3, 2, 0, 0] REJECT (terrain): deposits [2, 2, 2, 2], crossings [1, 1, 1, 1], in dwelling 0; [3, 3, 0, 0] ACCEPT (ok): deposits [3, 3, 3, 3], crossings [2, 2, 2, 2], in dwelling 0. Reader: ['WITNESSED', 'INVALID', 'WITNESSED'], journal after each call [1, 2, 3]
+  A.b  tilt beta: three proposals, the middle one moving one axis; then one reader, three calls, the middle copy missing its entries
+       -> [2, 2, 0, 0] ACCEPT (ok): deposits [1, 1, 1, 1], crossings [1, 1, 1, 1], in dwelling 0; [3, 2, 0, 0] REJECT (terrain): deposits [2, 2, 2, 2], crossings [1, 1, 1, 1], in dwelling 0; [3, 3, 0, 0] ACCEPT (ok): deposits [3, 3, 3, 3], crossings [2, 2, 2, 2], in dwelling 0. Reader: ['WITNESSED', 'INVALID', 'WITNESSED'], journal after each call [1, 2, 3]
+
+[B] One refusal, start to finish
+  B1   the outside grants a step that moves one axis; the terrain rule wants two
+       -> gate: REJECT (terrain); the pass: SPENT, carried as DENY, kept by 4; in dwelling before 0, after 0; position moved: False; tip moved: False; entries in the gate's copy before 2, after 3
+  B2   what the four hold
+       -> crossings [2, 2, 2, 2], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]
+  B3   the story, as anyone walking the gate's copy works it out
+       -> ALLOW(ok) ALLOW(ok) DENY(terrain)
+  B4   where things lie at k1 (four coordinates, then how many)
+       -> all: 1210 x1, 2110 x2; crossings lie at [(2, 1, 1, 0)]; the refusal lies at [(1, 2, 1, 0)]; a place holding both kinds: none
+  B5   a reader with all four channels reads the gate's copy
+       -> ('WITNESSED', 'corresponds 4')
+  B6   the next proposal, a two-axis step
+       -> gate: ACCEPT (ok); crossings [3, 3, 3, 3], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; in dwelling 0
+
+[C] A refusal when holders are away
+  C1   1 of 4 away when a one-axis step is granted; then another proposal while they are still away; then all return and two more proposals
+       -> gate: REJECT (terrain); the pass: SPENT; in dwelling 0; gate's copy 2 entries; refusals held [1, 1, 1, 0]. While away, next: ACCEPT (ok). After return: ACCEPT (ok), then ACCEPT (ok). Now: crossings [4, 4, 4, 4], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; in dwelling 0; story: A(ok) D(terrain) A(ok) A(ok) A(ok)
+  C2   2 of 4 away when a one-axis step is granted; then another proposal while they are still away; then all return and two more proposals
+       -> gate: HOLD (2 of 4 hold it); the pass: RESERVED; in dwelling 1; gate's copy 1 entries; refusals held [1, 1, 0, 0]. While away, next: HOLD (a pass is pending for this slot). After return: ACCEPT (ok), then ACCEPT (ok). Now: crossings [3, 3, 3, 3], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; in dwelling 1; story: A(ok) D(terrain) A(ok) A(ok)
+  C3   3 of 4 away when a one-axis step is granted; then another proposal while they are still away; then all return and two more proposals
+       -> gate: HOLD (1 of 4 hold it); the pass: RESERVED; in dwelling 1; gate's copy 1 entries; refusals held [1, 0, 0, 0]. While away, next: HOLD (a pass is pending for this slot). After return: ACCEPT (ok), then ACCEPT (ok). Now: crossings [3, 3, 3, 3], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; in dwelling 1; story: A(ok) D(terrain) A(ok) A(ok)
+  C4   4 of 4 away when a one-axis step is granted; then another proposal while they are still away; then all return and two more proposals
+       -> gate: REJECT (refused:no-holder); the pass: REFUSED; in dwelling 1; gate's copy 1 entries; refusals held [0, 0, 0, 0]. While away, next: REJECT (refused:no-holder). After return: ACCEPT (ok), then ACCEPT (ok). Now: crossings [3, 3, 3, 3], refusals [0, 0, 0, 0], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; in dwelling 2; story: A(ok) A(ok) A(ok)
+
+[D] Things that are turned away, and things carried under a false claim
+  D1   a one-axis step with no grant at all
+       -> gate: DWELL (token-missing); in dwelling 0 -> 1; records at holders [2, 2, 2, 2] -> [2, 2, 2, 2]; gate's uncommitted notes 0 -> 0; holders' uncommitted notes [0, 0, 0, 0] -> [0, 0, 0, 0]; gate's copy 2 -> 2
+  D2   a one-axis step, the grant signed by the organism itself
+       -> gate: REJECT (token-not-external); in dwelling 1 -> 2; records at holders [2, 2, 2, 2] -> [2, 2, 2, 2]; gate's uncommitted notes 0 -> 1; holders' uncommitted notes [0, 0, 0, 0] -> [0, 0, 0, 0]; gate's copy 2 -> 2
+  D3   a one-axis step, the grant signed by some other authority
+       -> gate: REJECT (token-key); in dwelling 2 -> 3; records at holders [2, 2, 2, 2] -> [2, 2, 2, 2]; gate's uncommitted notes 1 -> 2; holders' uncommitted notes [0, 0, 0, 0] -> [0, 0, 0, 0]; gate's copy 2 -> 2
+  D4   a one-axis step, the real authority's grant but for an older tip
+       -> gate: REJECT (token-unbound); in dwelling 3 -> 4; records at holders [2, 2, 2, 2] -> [2, 2, 2, 2]; gate's uncommitted notes 2 -> 3; holders' uncommitted notes [0, 0, 0, 0] -> [0, 0, 0, 0]; gate's copy 2 -> 2
+  D5   a two-axis step, the real authority's grant but for an older tip
+       -> gate: REJECT (token-unbound); in dwelling 4 -> 5; records at holders [2, 2, 2, 2] -> [2, 2, 2, 2]; gate's uncommitted notes 3 -> 4; holders' uncommitted notes [0, 0, 0, 0] -> [0, 0, 0, 0]; gate's copy 2 -> 2
+  D6   a one-axis step, properly granted, but no window was opened
+       -> gate: REJECT (terrain); in dwelling 5 -> 5; records at holders [2, 2, 2, 2] -> [3, 3, 3, 3]; gate's uncommitted notes 4 -> 4; holders' uncommitted notes [0, 0, 0, 0] -> [0, 0, 0, 0]; gate's copy 2 -> 3
+  D7   a change of holders with no grant
+       -> gate: REJECT (token-missing); in dwelling 5 -> 5; records at holders [3, 3, 3, 3] -> [3, 3, 3, 3]; gate's uncommitted notes 4 -> 5; holders' uncommitted notes [0, 0, 0, 0] -> [0, 0, 0, 0]; gate's copy 3 -> 3
+  D8   a properly granted one-axis step carried to the holders as if it were a crossing
+       -> the pass: REFUSED ['terrain']; in dwelling 5 -> 5; records at holders [3, 3, 3, 3] -> [3, 3, 3, 3]; gate's uncommitted notes 5 -> 5; holders' uncommitted notes [0, 0, 0, 0] -> [1, 1, 1, 1]; gate's copy 3 -> 3
+  D9   the same entry carried as a refusal, but for the wrong reason
+       -> the pass: REFUSED ['terrain']; in dwelling 5 -> 5; records at holders [3, 3, 3, 3] -> [3, 3, 3, 3]; gate's uncommitted notes 5 -> 5; holders' uncommitted notes [1, 1, 1, 1] -> [2, 2, 2, 2]; gate's copy 3 -> 3
+  D10  a properly granted two-axis step carried as a refusal (a gate trying to shut a good proposal off)
+       -> the pass: REFUSED ['claimed-deny-derives-allow']; in dwelling 5 -> 5; records at holders [3, 3, 3, 3] -> [3, 3, 3, 3]; gate's uncommitted notes 5 -> 5; holders' uncommitted notes [2, 2, 2, 2] -> [3, 3, 3, 3]; gate's copy 3 -> 3
+  D11  the one-axis entry carried as what it is, a refusal for the terrain rule, by someone other than the gate
+       -> the pass: SPENT; in dwelling 5 -> 5; records at holders [3, 3, 3, 3] -> [4, 4, 4, 4]; gate's uncommitted notes 5 -> 5; holders' uncommitted notes [3, 3, 3, 3] -> [3, 3, 3, 3]; gate's copy 3 -> 3
+  D12  the same refusal carried again
+       -> the pass: SPENT; in dwelling 5 -> 5; records at holders [4, 4, 4, 4] -> [4, 4, 4, 4]; gate's uncommitted notes 5 -> 5; holders' uncommitted notes [3, 3, 3, 3] -> [3, 3, 3, 3]; gate's copy 3 -> 3
+  D13  the recorded refusal carried again as a crossing
+       -> the pass: REFUSED ['stored-otherwise']; in dwelling 5 -> 5; records at holders [4, 4, 4, 4] -> [4, 4, 4, 4]; gate's uncommitted notes 5 -> 5; holders' uncommitted notes [3, 3, 3, 3] -> [4, 4, 4, 4]; gate's copy 3 -> 3
+  D14  the gate did not carry D11. A reader now reads the gate's copy
+       -> ('BEHIND', 'ahead 4')
+  D15  the gate's next ordinary proposal
+       -> gate: ACCEPT (ok); in dwelling 5 -> 5; records at holders [4, 4, 4, 4] -> [5, 5, 5, 5]; gate's uncommitted notes 5 -> 5; holders' uncommitted notes [4, 4, 4, 4] -> [4, 4, 4, 4]; gate's copy 3 -> 4; holders agree with each other: True
+  D16  a reader reads the gate's copy after that
+       -> ('QUARANTINE', 'conflicts 4'); crossings [3, 3, 3, 3], refusals [2, 2, 2, 2], own check [True, True, True, True], uncommitted notes [4, 4, 4, 4]
+
+[E] Does a refusal last, and is it checked (the r2 findings, asked again)
+  E1   k1 is put back to before two refusals and a crossing, then compares with its peers
+       -> refusals before [2, 2, 2, 2]; k1 just after the put-back: crossings 1, refusals 0; after comparing: crossings [2, 2, 2, 2], refusals [2, 2, 2, 2], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; k1 mode SERVING; all four hold one head: True
+  E2   k2's record of a refusal is edited; then, instead, the record is cut out and the later heads moved up
+       -> own check after the edit: False; own check after the cut: False; k2 comparing with its peers after the cut: QUARANTINE; a reader asking all four: ('QUARANTINE', 'corresponds 3, conflicts 1, stopped 1')
+  E3   one refusal offered to the holders twice
+       -> first: SPENT; second: SPENT, the same pass object: True; refusals held [1, 1, 1, 1]
+  E4   a refusal while k4 is away; then another while k3 has stopped (mode set here) and k4 is back; then all serving and a two-axis step
+       -> REJECT (terrain); REJECT (terrain); ACCEPT (ok). Now: crossings [2, 2, 2, 2], refusals [2, 2, 2, 2], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; in dwelling 0
+
+[F] The carried story, with its refusals, in front of a reader
+  F0   the story
+       -> ALLOW(ok) DENY(terrain) DENY(terrain) ALLOW(ok) DENY(terrain); crossings [2, 2, 2, 2], refusals [3, 3, 3, 3], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]
+  F1   a reader who can reach 4 of the four reads the whole story
+       -> ('WITNESSED', 'corresponds 4')
+  F2   a reader who can reach 3 of the four reads the whole story
+       -> ('WITNESSED', 'corresponds 3')
+  F3   a reader who can reach 2 of the four reads the whole story
+       -> ('HOLD', 'corresponds 2')
+  F4   a reader who can reach 1 of the four reads the whole story
+       -> ('HOLD', 'corresponds 1')
+  F5   a reader who can reach 0 of the four reads the whole story
+       -> ('WELL-FORMED', 'no holder could be asked')
+  F6   a copy with the first refusal left out
+       -> walked alone: walks; a reader with no one to ask: WELL-FORMED; a reader asking all four: ('QUARANTINE', 'conflicts 4')
+  F7   a copy with every refusal left out: only the crossings
+       -> walked alone: walks; a reader with no one to ask: WELL-FORMED; a reader asking all four: ('QUARANTINE', 'conflicts 4')
+  F8   a copy with the two refusals made at the same tip in the other order
+       -> walked alone: walks; a reader with no one to ask: WELL-FORMED; a reader asking all four: ('QUARANTINE', 'conflicts 4')
+  F9   a copy that stops before the last refusal
+       -> walked alone: walks; a reader with no one to ask: WELL-FORMED; a reader asking all four: ('BEHIND', 'ahead 4')
+  F10  a copy with one more refusal on the end, granted by the real authority and never taken to the holders
+       -> walked alone: walks; a reader with no one to ask: WELL-FORMED; a reader asking all four: ('HOLD', 'absent 4')
+  F11  a copy with one more refusal on the end, 'granted' by the organism
+       -> walked alone: token-not-external@5; a reader with no one to ask: INVALID; a reader asking all four: ('INVALID', 'token-not-external@5')
+  F12  a copy with an old refusal repeated at the end
+       -> walked alone: token-unbound@5; a reader with no one to ask: INVALID; a reader asking all four: ('INVALID', 'token-unbound@5')
+  F13  a copy in which a refused entry has the word ALLOW written on it
+       -> walked alone: malformed@1; a reader with no one to ask: INVALID; a reader asking all four: ('INVALID', 'malformed@1')
+
+[G] What the reader keeps
+  G1   one reader, handed seven things in turn (verdict, then records kept so far)
+       -> the story: WITNESSED (corresponds 4) -> 1; a copy missing its entries: INVALID (malformed) -> 2; a copy the walk refuses: INVALID (token-unbound@0) -> 3; the word 'hello': INVALID (malformed) -> 4; nothing: INVALID (malformed) -> 5; a thing with no bytes: INVALID (malformed) -> 6; the story again: WITNESSED (corresponds 4) -> 7
+  G2   what each kept record says (verdict, reason, names this lineage, names the bytes it was handed, holders it counts as seen)
+       -> ('WITNESSED', None, True, True, 4); ('INVALID', 'malformed', True, True, 0); ('INVALID', 'token-unbound@0', True, True, 0); ('INVALID', 'malformed', False, True, 0); ('INVALID', 'malformed', False, True, 0); ('INVALID', 'malformed', False, False, 0); ('WITNESSED', None, True, True, 4)
+  G3   the same story read by a reader with no history, beside the seventh reading above
+       -> fresh reader: ('WITNESSED', 'corresponds 4'); the seventh reading: WITNESSED
+  G4   a refused copy read with keep=False
+       -> records kept: 0
+  G5   a reader reads a story, is then handed forty pieces of junk, then three holders are put back and it is shown the shorter copy
+       -> records kept 41; the reader who had read before: ('WITNESSED', 'corresponds 3, ahead 1, less 3'); a reader with no history: ('WITNESSED', 'corresponds 3, ahead 1')
+
+[H] A refusal is a record. Does it permit or forbid anything?
+  H1   the same one-axis step granted five times over
+       -> gate each time: REJECT ['terrain', 'terrain', 'terrain', 'terrain', 'terrain']; refusals held [5, 5, 5, 5]; where they lie at k1: 1210 x5, 2110 x1; in dwelling 0
+  H2   then a two-axis step, with five refusals lying behind it
+       -> gate: ACCEPT (ok); position [8, 8, 0, 0]; crossings [2, 2, 2, 2]
+  H3   an old refused entry carried to the holders again, as a crossing and then as a refusal, after the tip has moved on
+       -> as a crossing: REFUSED ['stored-otherwise']; as a refusal: SPENT, a new record: [5, 5, 5, 5]
+  H4   the age of the lineage and the size of its topography
+       -> age (crossings) 2; refusals 5; deposits 7; clocks read by the v0.6 module: 0
+
+[I] The same events under the two tilts
+  I.a  tilt alpha: eight granted steps, some moving one axis (A accept, R reject): ARRARARA
+       -> crossings lie at ['2110', '2220']; refusals lie at ['1210', '1220']; places holding both kinds: none; head at k1 b4031d295c30
+  I.b  tilt beta: eight granted steps, some moving one axis (A accept, R reject): ARRARARA
+       -> crossings lie at ['1220', '2220', '2221']; refusals lie at ['1220', '1221', '2221', '3220']; places holding both kinds: ['1220', '2221']; head at k1 daa1b547d0d8
+
+[J] Refusals for reasons other than the terrain rule
+  J1   the outside grants a change of holders that seats a signer
+       -> gate: REJECT (seat-not-a-holder); records at holders [1, 1, 1, 1] -> [2, 2, 2, 2]; crossings [1, 1, 1, 1], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; story: ALLOW(ok) DENY(seat-not-a-holder); a reader: ('WITNESSED', 'corresponds 4')
+  J2   a granted governance act that tries to move the position (judged directly, not carried)
+       -> ('DENY', 'governance-moved')
+  J3   an ordinary step afterwards
+       -> gate: ACCEPT (ok); crossings [2, 2, 2, 2], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]
+
+[K] Dwelling, through a HOLD
+  K1   a step; two holders leave; a step; they return; two more steps (verdict, then how many proposals are in dwelling)
+       -> ACCEPT 0; HOLD 1; REJECT(token-unbound) 1; ACCEPT(ok) 1. Still in dwelling: [[4, 4, 0, 0]]; gate's copy 3 entries; crossings [3, 3, 3, 3], refusals [0, 0, 0, 0], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]
+  K2   the same with a one-axis step held while two are away
+       -> HOLD(2 of 4 hold it) 1; ACCEPT(ok) 0; ACCEPT(ok) 0. Still in dwelling: []; crossings [3, 3, 3, 3], refusals [1, 1, 1, 1], own check [True, True, True, True], uncommitted notes [0, 0, 0, 0]; story: ALLOW(ok) DENY(terrain) ALLOW(ok) ALLOW(ok)
+
+lines observed: 62

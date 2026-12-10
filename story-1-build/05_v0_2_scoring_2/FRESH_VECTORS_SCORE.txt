@@ -1,0 +1,5 @@
+cases in key: 36; cases returned: 36
+verdict matches the key           : 36/36
+verdict AND refusing entry match  : 36/36
+raw_output.txt agrees with verdicts.txt on every case: True
+fresh vectors sha256: f3ec1e83e0217f083949acdeb9a61ea9c0df55f91a848c71f8c8550b8a06b44c

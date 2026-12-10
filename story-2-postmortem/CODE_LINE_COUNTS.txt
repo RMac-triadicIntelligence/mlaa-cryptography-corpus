@@ -1,0 +1,10 @@
+  284 code lines    452 total  01_v0_1_build/mlaa_walk.py
+  168 code lines    245 total  01_v0_1_build/mlaa_live.py
+  440 code lines    665 total  03_v0_2_assembly/mlaa2_walk.py
+  415 code lines    603 total  03_v0_2_assembly/mlaa2_live.py
+  193 code lines    311 total  08_v0_3_build/mlaa3_keeper.py
+  156 code lines    228 total  08_v0_3_build/mlaa3_live.py
+  291 code lines    449 total  11_v0_4_build/mlaa4_keeper.py
+  225 code lines    336 total  11_v0_4_build/mlaa4_live.py
+  472 code lines    695 total  12_v0_5_build/mlaa5.py
+  578 code lines    861 total  15_v0_6_build/mlaa6.py

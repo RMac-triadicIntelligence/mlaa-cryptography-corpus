@@ -1,0 +1,43 @@
+cases in key: 36; cases returned: 36
+verdict matches the key           : 36/36
+verdict AND refusing entry match  : 36/36
+raw JSONL agrees with the CSV on every case: True
+builder's hyphenated internal reason codes: 22; appearing in the returned source or output: 0 
+
+case key      at       return   at       score   key reason (private)
+c01  INVALID  3        INVALID  3        ok      commit-proof
+c02  INVALID  4        INVALID  4        ok      succession-revoked
+c03  VALID    -        VALID    -        ok      -
+c04  INVALID  8        INVALID  8        ok      authority-vacant
+c05  INVALID  2        INVALID  2        ok      succession-undesignated
+c06  INVALID  1        INVALID  1        ok      token-not-external
+c07  VALID    -        VALID    -        ok      -
+c08  INVALID  8        INVALID  8        ok      frozen
+c09  INVALID  1        INVALID  1        ok      token-unbound
+c10  VALID    -        VALID    -        ok      -
+c11  INVALID  genesis  INVALID  genesis  ok      role-overlap
+c12  VALID    -        VALID    -        ok      -
+c13  INVALID  4        INVALID  4        ok      commit-proof
+c14  INVALID  1        INVALID  1        ok      commit-proof
+c15  VALID    -        VALID    -        ok      -
+c16  VALID    -        VALID    -        ok      -
+c17  INVALID  4        INVALID  4        ok      commit-proof
+c18  INVALID  2        INVALID  2        ok      token-type
+c19  INVALID  4        INVALID  4        ok      tip-not-sealed
+c20  INVALID  2        INVALID  2        ok      terrain
+c21  INVALID  2        INVALID  2        ok      succession-basis
+c22  INVALID  0        INVALID  0        ok      commit-proof
+c23  INVALID  1        INVALID  1        ok      transfer-cross-hash
+c24  INVALID  4        INVALID  4        ok      commit-proof
+c25  VALID    -        VALID    -        ok      -
+c26  VALID    -        VALID    -        ok      -
+c27  INVALID  6        INVALID  6        ok      biography-hash
+c28  INVALID  7        INVALID  7        ok      governance-moved
+c29  INVALID  2        INVALID  2        ok      token-signature
+c30  VALID    -        VALID    -        ok      -
+c31  VALID    -        VALID    -        ok      -
+c32  INVALID  5        INVALID  5        ok      commit-proof
+c33  INVALID  1        INVALID  1        ok      succession-undesignated
+c34  INVALID  6        INVALID  6        ok      tip-not-sealed
+c35  INVALID  1        INVALID  1        ok      token-signature
+c36  INVALID  1        INVALID  1        ok      transfer-donor-missing
