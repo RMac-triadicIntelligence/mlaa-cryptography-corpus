@@ -1,6 +1,6 @@
 # MLAA: a build, and how it left the rails
 
-*Status: staged for owner review. Not yet published.*
+*Status: published 10 December 2026 after owner review.*
 
 This repository holds the complete record of one working thread (9–10 December 2026) in which Rusty Williams McMurray directed an AI model (Claude, builder seat) to build the **Millennial Lineage Authorization Architecture (MLAA)**, with ChatGPT and Grok Expert (and Grok Bot as history seat) checking some of the builds from outside.
 
